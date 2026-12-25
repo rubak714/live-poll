@@ -38,7 +38,6 @@ const csvCell = (value) => {
 
 export function createApp({
   store,
-  publicUrl,
   trustProxy = false,
   broadcastMs = 100,
   createLimit = { max: 20, windowMs: 10 * 60_000 },
@@ -46,7 +45,7 @@ export function createApp({
 }) {
   const app = express();
   const server = createServer(app);
-  const io = new Server(server, { maxHttpBufferSize: 4096, serveClient: true });
+  const io = new Server(server, { maxHttpBufferSize: 4096 });
 
   const creates = createRateLimiter(createLimit);
   const voteChanges = createRateLimiter(voteLimit);
@@ -111,7 +110,7 @@ export function createApp({
 
   app.use('/vendor/chart.js', express.static(`${root}node_modules/chart.js/dist`));
   app.use('/vendor/font', express.static(`${root}node_modules/@fontsource-variable/bricolage-grotesque`));
-  app.use('/assets', express.static(`${root}public`, { index: false, extensions: false }));
+  app.use('/assets', express.static(`${root}public`, { index: false }));
 
   app.get('/', (req, res) => res.sendFile(page('home')));
 
@@ -151,7 +150,7 @@ export function createApp({
   });
 
   const shareUrl = (req) =>
-    `${shareOrigin({ protocol: req.protocol, host: req.get('host'), publicUrl })}/p/${req.code}`;
+    `${shareOrigin({ protocol: req.protocol, host: req.host })}/p/${req.code}`;
 
   api.get('/', (req, res) => res.json(snapshot(req.code)));
   api.get('/share', (req, res) => res.json({ url: shareUrl(req) }));
@@ -196,8 +195,6 @@ export function createApp({
     server,
     io,
     async stop() {
-      creates.stop();
-      voteChanges.stop();
       await io.close();
       broadcasts.stop(); // after the sockets, whose disconnects ask for one more
     },

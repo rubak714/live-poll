@@ -1,6 +1,6 @@
 // Everyone votes at the same moment, then we check that every screen agrees.
-// Usage: npm run loadtest -- [voters=500] [server URL]
-// Without a URL it starts its own server on a temporary database.
+// Usage: npm run loadtest -- [voters=500]
+// Starts its own server on a temporary database.
 import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -10,27 +10,18 @@ import { fileURLToPath } from 'node:url';
 import { io } from 'socket.io-client';
 
 const voters = Number(process.argv[2] ?? 500);
-let url = process.argv[3];
-let cleanup = () => {};
 
-if (!url) {
-  const dir = mkdtempSync(join(tmpdir(), 'live-poll-load-'));
-  const port = 3999;
-  const child = spawn(process.execPath, ['--disable-warning=ExperimentalWarning', fileURLToPath(new URL('../src/index.js', import.meta.url))], {
-    env: { ...process.env, PORT: port, DB_PATH: join(dir, 'polls.db') },
-    stdio: ['ignore', 'pipe', 'inherit'],
-  });
-  await new Promise((resolve, reject) => {
-    child.stdout.once('data', resolve);
-    child.once('exit', () => reject(new Error('The server did not start')));
-  });
-  url = `http://127.0.0.1:${port}`;
-  cleanup = async () => {
-    child.kill();
-    await new Promise((resolve) => child.once('exit', resolve));
-    rmSync(dir, { recursive: true });
-  };
-}
+const dir = mkdtempSync(join(tmpdir(), 'live-poll-load-'));
+const port = 3999;
+const child = spawn(process.execPath, ['--disable-warning=ExperimentalWarning', fileURLToPath(new URL('../src/index.js', import.meta.url))], {
+  env: { ...process.env, PORT: port, DB_PATH: join(dir, 'polls.db') },
+  stdio: ['ignore', 'pipe', 'inherit'],
+});
+await new Promise((resolve, reject) => {
+  child.stdout.once('data', resolve);
+  child.once('exit', () => reject(new Error('The server did not start')));
+});
+const url = `http://127.0.0.1:${port}`;
 
 const { code } = await fetch(`${url}/api/polls`, {
   method: 'POST',
@@ -92,5 +83,7 @@ console.log(`Screens with exact totals:   ${agree} of ${voters}`);
 console.log(`Updates sent:                ${updates.toLocaleString()} (one per vote would be ${(voters * voters).toLocaleString()})`);
 
 screens.forEach((s) => s.socket.disconnect());
-await cleanup();
+child.kill();
+await new Promise((resolve) => child.once('exit', resolve));
+rmSync(dir, { recursive: true });
 process.exit(agree === voters ? 0 : 1);

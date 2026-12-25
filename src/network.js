@@ -17,8 +17,7 @@ export function lanAddress(interfaces = networkInterfaces()) {
  * The origin to put in the QR code. "localhost" on a phone means the phone, so
  * a poll opened on localhost is shared by this computer's network address.
  */
-export function shareOrigin({ protocol, host, publicUrl, lan = lanAddress() }) {
-  if (publicUrl) return publicUrl.replace(/\/+$/, '');
+export function shareOrigin({ protocol, host, lan = lanAddress() }) {
   const url = new URL(`${protocol}://${host}`);
   if (LOCAL.has(url.hostname) && lan) url.hostname = lan;
   return url.origin;

@@ -11,7 +11,6 @@ test('QR codes point phones at the network address, not at localhost', () => {
   assert.equal(at('localhost:3000'), 'http://192.168.1.5:3000');
   assert.equal(at('localhost:3000', { lan: null }), 'http://localhost:3000');
   assert.equal(at('polls.example.com'), 'http://polls.example.com');
-  assert.equal(at('localhost:3000', { publicUrl: 'https://polls.example.com/' }), 'https://polls.example.com');
 });
 
 test('skips loopback and virtual network cards', () => {

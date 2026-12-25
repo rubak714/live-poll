@@ -235,6 +235,16 @@ test('pages set a private voter cookie, accept lower-case codes and 404 unknown 
   await assert.rejects(joinPoll(url, 'AAAAA'), /not_found/);
 });
 
+test('behind a proxy, the shared link uses the public address', async () => {
+  const headers = { 'X-Forwarded-Proto': 'https', 'X-Forwarded-Host': 'polls.example.com' };
+  for (const [trustProxy, expected] of [[1, /^https:\/\/polls\.example\.com\/p\//], [0, /^http:\/\/(?!polls)/]]) {
+    const { url } = await start({ trustProxy });
+    const { code } = await createPoll(url);
+    const share = await fetch(`${url}/api/polls/${code}/share`, { headers }).then((r) => r.json());
+    assert.match(share.url, expected);
+  }
+});
+
 test('the public API never reveals the host token', async () => {
   const { url } = await start();
   const { code } = await createPoll(url);

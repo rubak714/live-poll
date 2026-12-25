@@ -1,11 +1,10 @@
 /** Allows `max` calls per key in each window of `windowMs`. */
 export function createRateLimiter({ max, windowMs }) {
   const windows = new Map();
-  const sweep = setInterval(() => {
+  setInterval(() => {
     const now = Date.now();
     for (const [key, w] of windows) if (w.resetAt <= now) windows.delete(key);
-  }, windowMs);
-  sweep.unref();
+  }, windowMs).unref();
 
   return {
     allow(key) {
@@ -14,7 +13,6 @@ export function createRateLimiter({ max, windowMs }) {
       if (!w || w.resetAt <= now) windows.set(key, (w = { count: 0, resetAt: now + windowMs }));
       return ++w.count <= max;
     },
-    stop: () => clearInterval(sweep),
   };
 }
 

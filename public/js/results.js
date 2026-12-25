@@ -94,7 +94,6 @@ export function createResultsChart(canvas, { large = false } = {}) {
       maintainAspectRatio: false,
       animation: reducedMotion.matches ? false : { duration: 350, easing: 'easeOutCubic' },
       events: [], // every value is already written beside its bar
-      layout: { padding: 0 },
       scales: { x: { display: false, min: 0, max: 100 }, y: { display: false } },
       plugins: { legend: { display: false }, tooltip: { enabled: false } },
     },

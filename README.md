@@ -79,15 +79,14 @@ All are optional environment variables.
 | Name | Default | What it does |
 | --- | --- | --- |
 | `PORT` | `3000` | Port to listen on |
-| `PUBLIC_URL` | worked out from the request | Address to put in the QR code, such as `https://polls.example.com` |
 | `DB_PATH` | `data/polls.db` | Where polls and votes are stored |
-| `RETENTION_DAYS` | `30` | Polls older than this are deleted |
-| `TRUST_PROXY` | `0` | Number of proxies in front of the app. Most hosting services need `1` |
+| `TRUST_PROXY` | `0` | Number of proxies in front of the app. Most hosting services need `1`, so the QR code shows the public address |
 
-To put it online, use a host that supports WebSockets and keeps files on disk, and set `PUBLIC_URL` and `TRUST_PROXY`.
+To put it online, use a host that supports WebSockets and keeps files on disk, and set `TRUST_PROXY`.
 
 ## Limits
 
+- Polls are deleted 30 days after they are made.
 - One vote per browser is enforced with a cookie. Someone who clears their cookies can vote again, so use this for a room, not an election.
 - It runs as a single server process. Running several would need a shared database and the Socket.IO Redis adapter.
 - Host controls work only in the browser that made the poll.

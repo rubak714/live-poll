@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ask a question, share the QR code and watch the votes arrive.">
+  <title>Live Poll</title>
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="module" src="/assets/js/home.js"></script>
+</head>
+<body>
+  <main class="home">
+    <section>
+      <h1>Ask the room.</h1>
+      <p class="lede">People vote on their phones and every screen updates as the votes arrive.</p>
+      <form id="join" class="join">
+        <label for="code">Have a poll code?</label>
+        <div class="row">
+          <input id="code" name="code" class="code-input" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="K7M2P" required>
+          <button class="button secondary">Join poll</button>
+        </div>
+        <p class="error" id="join-error" role="alert"></p>
+      </form>
+    </section>
+
+    <form id="create" class="card" novalidate>
+      <h2>New poll</h2>
+      <label for="question">Question</label>
+      <textarea id="question" rows="2" maxlength="140" placeholder="Where should we go for the team lunch?"></textarea>
+      <fieldset>
+        <legend>Answers</legend>
+        <ol id="options"></ol>
+        <button type="button" class="link" id="add">Add another answer</button>
+      </fieldset>
+      <p class="error" id="create-error" role="alert"></p>
+      <button class="button">Create poll</button>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Results · Live Poll</title>
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script src="/vendor/chart.js/chart.umd.min.js" defer></script>
+  <script type="module" src="/assets/js/live.js"></script>
+</head>
+<body>
+  <main class="live">
+    <section class="live-results">
+      <p class="status" id="connection" role="status" hidden></p>
+      <h1 id="question">Loading poll…</h1>
+      <p id="headline" class="headline"></p>
+      <div class="chart"><canvas id="chart" role="img"></canvas></div>
+      <details>
+        <summary>Show as a table</summary>
+        <table>
+          <thead><tr><th scope="col">Answer</th><th scope="col">Votes</th><th scope="col">Share</th></tr></thead>
+          <tbody id="table"></tbody>
+        </table>
+        <a class="link" id="csv">Download as CSV</a>
+      </details>
+    </section>
+    <aside class="share">
+      <h2>Scan to vote</h2>
+      <img id="qr" class="qr" alt="QR code that opens the voting page" width="260" height="260">
+      <p class="code" id="code"></p>
+      <a id="share-url" class="link url"></a>
+      <button type="button" class="button secondary" id="copy">Copy link</button>
+      <p class="screens" id="screens"></p>
+      <div id="host" class="host" hidden>
+        <button type="button" class="button" id="toggle">Close voting</button>
+        <button type="button" class="link" id="reset">Clear all votes</button>
+        <p class="error" id="host-error" role="alert"></p>
+      </div>
+    </aside>
+  </main>
+  <dialog id="confirm-reset">
+    <form method="dialog">
+      <h2>Clear all votes?</h2>
+      <p>This removes every vote in this poll and can't be undone.</p>
+      <div class="row">
+        <button class="button secondary" value="cancel" autofocus>Keep votes</button>
+        <button class="button danger" value="reset">Clear all votes</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

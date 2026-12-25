@@ -1,0 +1,97 @@
+# Live Poll
+
+Ask a question, put the QR code on the big screen, and watch the chart move as people vote on their phones.
+
+![The big screen: a question, a bar for each answer, and a QR code to join](docs/big-screen.png)
+
+<img src="docs/phone.png" alt="The voting page on a phone, with the chosen answer highlighted and the results below" width="300">
+
+## What it does
+
+- **Anyone can make a poll** with 2 to 8 answers. Each poll gets its own 5-character code and QR code.
+- **Every screen stays the same.** The server counts the votes and sends the totals to everyone.
+- **Late joiners catch up at once**, and so do phones that slept or lost signal.
+- **One vote per browser.** Tapping another answer moves your vote.
+- **Results stay hidden on your phone until you vote**, so the crowd doesn't sway you.
+- **The person who made the poll** can close or reopen voting and clear the votes.
+- **Votes survive a server restart.** Results can be downloaded as a CSV file.
+
+## Run it
+
+You need [Node.js](https://nodejs.org) 22.13 or newer.
+
+```bash
+git clone https://github.com/rubak714/live-poll.git
+cd live-poll
+npm install
+npm start
+```
+
+Open http://localhost:3000, make a poll and scan the QR code with a phone on the same Wi-Fi.
+
+If the phone can't open the page, your firewall may be blocking port 3000, or the Wi-Fi may keep devices apart, as many guest networks do.
+
+## How it works
+
+```mermaid
+sequenceDiagram
+    participant Phone
+    participant Server
+    participant DB as SQLite
+    participant Screens as Every open screen
+    Phone->>Server: vote 2
+    Server->>DB: save this voter's choice
+    Server-->>Phone: confirmed
+    Server->>DB: count votes per answer
+    Server->>Screens: new totals (at most 10 times a second)
+```
+
+**The server is the only one that counts.** If each page added up the votes it heard about, one missed message would leave that screen wrong for good. Here the pages only draw the totals they are given, and each update carries all of them, so a missed one is fixed by the next.
+
+**A vote is a row, not a +1.** The database allows one row per voter per poll. If a phone loses signal and sends its vote again, the row is overwritten and the total stays right.
+
+**Updates are grouped.** Sending new totals to everyone after every vote means 1,000 voters cause 1,000,000 messages. The server sends the first update at once, then at most one every 100 ms, and always sends the last one.
+
+### Load test
+
+`npm run loadtest -- 1000` connects 1,000 voters, has them all vote at the same moment, and checks that every screen ends on the exact totals.
+
+| Voters at once | Vote confirmed (median / p95) | All screens up to date | Exact totals | Updates sent |
+| ---: | ---: | ---: | ---: | ---: |
+| 500 | 22 / 36 ms | 108 ms | 500 of 500 | 1,000 instead of 250,000 |
+| 1,000 | 41 / 72 ms | 115 ms | 1,000 of 1,000 | 2,000 instead of 1,000,000 |
+| 2,000 | 76 / 124 ms | 154 ms | 2,000 of 2,000 | 4,000 instead of 4,000,000 |
+
+Measured on a 4-core Linux machine with the voters and the server on the same computer, so real networks will add their own delay.
+
+## Tests
+
+```bash
+npm test
+```
+
+The tests start a real server and connect real Socket.IO clients. They cover late joiners, changed votes, two tabs, 200 people voting at once, restarts, host permissions and bad input.
+
+## Settings
+
+All are optional environment variables.
+
+| Name | Default | What it does |
+| --- | --- | --- |
+| `PORT` | `3000` | Port to listen on |
+| `PUBLIC_URL` | worked out from the request | Address to put in the QR code, such as `https://polls.example.com` |
+| `DB_PATH` | `data/polls.db` | Where polls and votes are stored |
+| `RETENTION_DAYS` | `30` | Polls older than this are deleted |
+| `TRUST_PROXY` | `0` | Number of proxies in front of the app. Most hosting services need `1` |
+
+To put it online, use a host that supports WebSockets and keeps files on disk, and set `PUBLIC_URL` and `TRUST_PROXY`.
+
+## Limits
+
+- One vote per browser is enforced with a cookie. Someone who clears their cookies can vote again, so use this for a room, not an election.
+- It runs as a single server process. Running several would need a shared database and the Socket.IO Redis adapter.
+- Host controls work only in the browser that made the poll.
+
+## Built with
+
+Node.js, Express, Socket.IO, Chart.js and SQLite (through Node's built-in `node:sqlite`).

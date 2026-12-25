@@ -1,12 +1,24 @@
-# Live Poll
+# 🗳️ Live Poll
 
-Ask a question, put the QR code on the big screen, and watch the chart move as people vote on their phones.
+**Ask a question, put the QR code on the big screen, and watch the chart move as people vote on their phones.**
+
+[Try it](#-try-it) ·
+[How it works](#-how-it-works) ·
+[Load test](#-can-it-handle-a-full-room) ·
+[Who did what](#-how-this-was-built-honestly) ·
+[Limits](#-what-it-cannot-do)
 
 ![The big screen: a question, a bar for each answer, and a QR code to join](docs/big-screen.png)
 
 <img src="docs/phone.png" alt="The voting page on a phone, with the chosen answer highlighted and the results below" width="300">
 
-## What it does
+## 👋 Hi, I am Rubaiya
+
+I am a Master's graduate in IT, based in Germany, and I am into machine learning and IT infrastructure. Live Poll is one of seven weekend projects I picked from a coding guide. The guide asks for one question with four buttons. I wanted something more advanced, so this version lets anyone make their own poll and share it with a QR code.
+
+> **To be clear from the start:** Claude, an AI assistant, wrote the code, the tests and the first version of this page. [Who did what](#-how-this-was-built-honestly) has the details.
+
+## ✨ What it does
 
 - **Anyone can make a poll** with 2 to 8 answers. Each poll gets its own 5-character code and QR code.
 - **Every screen stays the same.** The server counts the votes and sends the totals to everyone.
@@ -16,7 +28,7 @@ Ask a question, put the QR code on the big screen, and watch the chart move as p
 - **The person who made the poll** can close or reopen voting and clear the votes.
 - **Votes survive a server restart.** Results can be downloaded as a CSV file.
 
-## Run it
+## 🚀 Try it
 
 You need [Node.js](https://nodejs.org) 22.13 or newer.
 
@@ -31,7 +43,9 @@ Open http://localhost:3000, make a poll and scan the QR code with a phone on the
 
 If the phone can't open the page, your firewall may be blocking port 3000, or the Wi-Fi may keep devices apart, as many guest networks do.
 
-## How it works
+## 🧠 How it works
+
+The hard part of a live poll is not the chart. It is making sure that every screen in the room shows the same numbers.
 
 ```mermaid
 sequenceDiagram
@@ -52,9 +66,9 @@ sequenceDiagram
 
 **Updates are grouped.** Sending new totals to everyone after every vote means 1,000 voters cause 1,000,000 messages. The server sends the first update at once, then at most one every 100 ms, and always sends the last one.
 
-### Load test
+## 📊 Can it handle a full room?
 
-`npm run loadtest -- 1000` connects 1,000 voters, has them all vote at the same moment, and checks that every screen ends on the exact totals.
+"Real-time" is easy to write in a README, so there is a test for it. `npm run loadtest -- 1000` connects 1,000 voters, has them all vote at the same moment, and checks that every screen ends on the exact totals.
 
 | Voters at once | Vote confirmed (median / p95) | All screens up to date | Exact totals | Updates sent |
 | ---: | ---: | ---: | ---: | ---: |
@@ -62,9 +76,9 @@ sequenceDiagram
 | 1,000 | 41 / 72 ms | 115 ms | 1,000 of 1,000 | 2,000 instead of 1,000,000 |
 | 2,000 | 76 / 124 ms | 154 ms | 2,000 of 2,000 | 4,000 instead of 4,000,000 |
 
-Measured on a 4-core Linux machine with the voters and the server on the same computer, so real networks will add their own delay.
+> **The small print:** Claude ran this on a 4-core Linux machine, with the voters and the server on the same computer. Real phones on real Wi-Fi will be slower. The exact totals are the part that should never change.
 
-## Tests
+## ✅ Tests
 
 ```bash
 npm test
@@ -72,7 +86,7 @@ npm test
 
 The tests start a real server and connect real Socket.IO clients. They cover late joiners, changed votes, two tabs, 200 people voting at once, restarts, host permissions and bad input.
 
-## Settings
+## 🔧 Settings
 
 All are optional environment variables.
 
@@ -84,13 +98,42 @@ All are optional environment variables.
 
 To put it online, use a host that supports WebSockets and keeps files on disk, and set `TRUST_PROXY`.
 
-## Limits
+## 🚧 What it cannot do
 
 - Polls are deleted 30 days after they are made.
 - One vote per browser is enforced with a cookie. Someone who clears their cookies can vote again, so use this for a room, not an election.
 - It runs as a single server process. Running several would need a shared database and the Socket.IO Redis adapter.
 - Host controls work only in the browser that made the poll.
 
-## Built with
+## 🤝 How this was built (honestly)
+
+I would rather you hear this from me than guess it: **Claude wrote the code, the tests and the docs in this repo.**
+
+| Job | 🤖 Claude | 🙋 Me |
+| --- | :---: | :---: |
+| Picked the project and asked for more than the basic version | | ✅ |
+| Chose the coding guidelines in [CLAUDE.md](CLAUDE.md) | | ✅ |
+| Asked for an open record of who did what | | ✅ |
+| Chose the extra features and the design | ✅ | |
+| Wrote the code, tests and docs | ✅ | |
+| Ran the tests and the load test, and took the screenshots | ✅ | |
+| Owns this repository and every claim in it | | ✅ |
+
+The screenshots come from simulated browsers, with made-up votes.
+
+**Not done yet.** I will tick these only when I have really done them:
+
+- [ ] Run it on my own laptop and add my own load test numbers
+- [ ] Try it with real phones in a real room
+- [ ] Explain every file without notes
+- [ ] Add a feature that I wrote myself
+
+## 🙏 Thanks to
+
+- [Claude](https://claude.ai), Anthropic's AI assistant, for the work listed above.
+- [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) for the guidelines in CLAUDE.md.
+- The [Socket.IO chat tutorial](https://socket.io/get-started/chat), where the guide says to start.
+
+## 🧰 Built with
 
 Node.js, Express, Socket.IO, Chart.js and SQLite (through Node's built-in `node:sqlite`).

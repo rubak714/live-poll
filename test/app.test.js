@@ -265,6 +265,18 @@ test('behind a proxy, the shared link uses the public address', async () => {
   }
 });
 
+test('the health check notices a broken database', async (t) => {
+  t.mock.method(console, 'error', () => {});
+  const store = openStore(':memory:');
+  const app = createApp({ store });
+  await new Promise((resolve) => app.server.listen(0, '127.0.0.1', resolve));
+  cleanups.push(() => app.stop());
+  const check = async () => (await fetch(`http://127.0.0.1:${app.server.address().port}/healthz`)).status;
+  assert.equal(await check(), 200);
+  store.close();
+  assert.equal(await check(), 500);
+});
+
 test('the public API never reveals the host token', async () => {
   const { url } = await start();
   const { code } = await createPoll(url);

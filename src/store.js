@@ -64,6 +64,8 @@ export function openStore(path) {
       }
     },
 
+    ping: () => void sql.poll.get(''),
+
     hasPoll: (code) => Boolean(sql.poll.get(code)),
 
     /** Everything a screen needs to draw the poll. */

@@ -121,6 +121,10 @@ export function createApp({
   app.use('/vendor/font', express.static(`${root}node_modules/@fontsource-variable/bricolage-grotesque`));
   app.use('/assets', express.static(`${root}public`, { index: false }));
 
+  app.get('/healthz', (req, res) => {
+    store.ping(); // throws, and answers 500, when the database is gone
+    res.json({ ok: true });
+  });
   app.get('/', (req, res) => sendPage(res, 'home'));
 
   const showPoll = (name) => (req, res) => {

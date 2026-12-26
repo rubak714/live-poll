@@ -172,12 +172,27 @@ These are real defects that were found and fixed in this project:
 | [The host could not close the poll](docs/defects/03-the-missing-close-button.md) | reading the code | the buttons no longer wait for the share link |
 | [The chart added up to 101 %](docs/defects/04-one-hundred-and-one-percent.md) | adding up a screenshot | leftover points are shared out fairly |
 
-## 🚧 What it cannot do
+## 🧠 Decisions and their price
 
-- Polls are deleted 30 days after they are made.
-- One vote per browser is enforced with a cookie. Someone who clears their cookies can vote again, so use this for a room, not an election.
-- It runs as a single server process. Running several would need a shared database and the Socket.IO Redis adapter.
-- Host controls work only in the browser that made the poll.
+| Decision | Why | The price |
+|---|---|---|
+| The server counts, the pages only draw | one missed message would leave a page wrong for good | every update carries all totals |
+| A vote is a row, not a +1 | a repeated vote replaces itself | the rows are counted for every update |
+| Updates in groups | far fewer messages | a vote appears about 50 ms later |
+| A cookie instead of a login | nobody in a meeting wants to register | one vote for each browser, not for each person |
+
+All nine, with the alternatives: [technical decisions](docs/TECHNICAL_DECISIONS.md)
+
+## 🔒 Security
+
+Text from a poll is never run as code, only the host can close or clear a poll, and there are limits for
+floods of votes and polls. No passwords or keys are in the repository. What it does **not** protect against:
+[security notes](SECURITY.md)
+
+## 🚧 Limits and next steps
+
+The most important limits: somebody who clears the cookies can vote again, everything runs in one server
+process, and no real room has tried it yet. The [full list](docs/LIMITATIONS.md) also says what would help.
 
 ## 🤝 How this was built (honestly)
 

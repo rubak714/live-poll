@@ -194,35 +194,39 @@ floods of votes and polls. No passwords or keys are in the repository. What it d
 The most important limits: somebody who clears the cookies can vote again, everything runs in one server
 process, and no real room has tried it yet. The [full list](docs/LIMITATIONS.md) also says what would help.
 
-## 🤝 How this was built (honestly)
+<details>
+<summary>📁 Folders in this repository</summary>
 
-I would rather you hear this from me than guess it: **Claude wrote the code, the tests and the docs in this repo.**
+```
+src/            the server: votes, totals, share address, backup
+public/         the three pages, without a framework
+test/           tests for the server, the documents and the real pages
+scripts/        load test, drill, demo, screenshots
+experiments/    questions that were tested, with their results
+docs/           architecture, decisions, defects, limits, pictures
+```
 
-| Job | 🤖 Claude | 🙋 Me |
-| --- | :---: | :---: |
-| Picked the project and asked for more than the basic version | | ✅ |
-| Chose the coding guidelines in [CLAUDE.md](CLAUDE.md) | | ✅ |
-| Asked for an open record of who did what | | ✅ |
-| Chose the extra features and the design | ✅ | |
-| Wrote the code, tests and docs | ✅ | |
-| Ran the tests and the load test, and took the screenshots | ✅ | |
-| Owns this repository and every claim in it | | ✅ |
+</details>
 
-The screenshots come from simulated browsers, with made-up votes.
+<details>
+<summary>📖 Sources</summary>
 
-**Not done yet.** I will tick these only when I have really done them:
+- [Socket.IO chat tutorial](https://socket.io/get-started/chat) and [delivery guarantees](https://socket.io/docs/v4/delivery-guarantees)
+- [Chart.js](https://www.chartjs.org/docs/latest/) and [Express](https://expressjs.com/)
+- [SQLite in Node.js](https://nodejs.org/api/sqlite.html) and [write-ahead logging](https://www.sqlite.org/wal.html)
+- [axe-core](https://github.com/dequelabs/axe-core), the accessibility checker
+- [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills), the coding guidelines in [CLAUDE.md](CLAUDE.md)
 
-- [ ] Run it on my own laptop and add my own load test numbers
-- [ ] Try it with real phones in a real room
-- [ ] Explain every file without notes
-- [ ] Add a feature that I wrote myself
+</details>
 
-## 🙏 Thanks to
+[MIT License](LICENSE)
 
-- [Claude](https://claude.ai), Anthropic's AI assistant, for the work listed above.
-- [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) for the guidelines in CLAUDE.md.
-- The [Socket.IO chat tutorial](https://socket.io/get-started/chat), where the guide says to start.
+## 🙋 Who made this
 
-## 🧰 Built with
+I am Rubaiya, a Master's graduate in IT, based in Germany, and I like machine learning and IT
+infrastructure. I chose the project and the coding guidelines, asked for more than the basic version, and
+asked for this open record. **Claude, an AI assistant, designed and wrote the code, the tests and the first
+version of the documents.** It also ran the tests and took the pictures.
 
-Node.js, Express, Socket.IO, Chart.js and SQLite (through Node's built-in `node:sqlite`).
+What I have reviewed so far is in [AI assistance](docs/AI_ASSISTANCE.md). My own runs, with my own pictures,
+belong in my [learning journal](docs/LEARNING_JOURNAL.md), and only I may fill it in.

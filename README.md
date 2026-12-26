@@ -35,15 +35,15 @@ a difficult place:
 
 **Not a goal:** real elections. There is no login, so nobody can prove who voted.
 
-## ✨ What it does
+## ✨ What you can do
 
-- **Anyone can make a poll** with 2 to 8 answers. Each poll gets its own 5-character code and QR code.
-- **Every screen stays the same.** The server counts the votes and sends the totals to everyone.
-- **Late joiners catch up at once**, and so do phones that slept or lost signal.
-- **One vote per browser.** Tapping another answer moves your vote.
-- **Results stay hidden on your phone until you vote**, so the crowd doesn't sway you.
-- **The person who made the poll** can close or reopen voting and clear the votes.
-- **Votes survive a server restart.** Results can be downloaded as a CSV file.
+| On the phone | On the big screen |
+|---|---|
+| <img src="docs/screenshots/phone-after.png" alt="A phone with four coloured answers, one chosen, and the results below" width="300"> | <img src="docs/screenshots/big-screen-dark.png" alt="The big screen in dark mode" width="520"><br><br><img src="docs/screenshots/home.png" alt="The start page with a form for a new poll" width="520"> |
+| Tap to vote, tap again to change it | Anyone can make a poll with 2 to 8 answers |
+| Results stay hidden until you vote, so the crowd does not sway you | Every poll has its own code and QR code |
+| Colour **and** letter match the big screen | The host can close, reopen and clear the poll |
+| Loses the signal? It catches up by itself | Results as a table or a CSV file, light or dark |
 
 ## 🚀 Try it
 

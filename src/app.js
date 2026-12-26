@@ -9,7 +9,8 @@ import { shareOrigin } from './network.js';
 import { normalizeCode, parsePoll } from './validate.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const page = (name) => `${root}public/${name}.html`;
+// `root` matters: with a full path, Express refuses folders that start with a dot.
+const sendPage = (res, name) => res.sendFile(`${name}.html`, { root: `${root}public` });
 
 const VOTER_COOKIE = 'voter';
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
@@ -112,11 +113,11 @@ export function createApp({
   app.use('/vendor/font', express.static(`${root}node_modules/@fontsource-variable/bricolage-grotesque`));
   app.use('/assets', express.static(`${root}public`, { index: false }));
 
-  app.get('/', (req, res) => res.sendFile(page('home')));
+  app.get('/', (req, res) => sendPage(res, 'home'));
 
   const showPoll = (name) => (req, res) => {
     const code = normalizeCode(req.params.code);
-    if (!store.hasPoll(code)) return res.status(404).sendFile(page('missing'));
+    if (!store.hasPoll(code)) return sendPage(res.status(404), 'missing');
     if (!voterIdFrom(req.headers.cookie)) {
       res.cookie(VOTER_COOKIE, randomUUID(), {
         httpOnly: true,
@@ -126,7 +127,7 @@ export function createApp({
       });
     }
     // no-store: a cached page would skip the cookie above.
-    res.set('Cache-Control', 'no-store').sendFile(page(name), { cacheControl: false });
+    sendPage(res.set('Cache-Control', 'no-store'), name);
   };
   app.get('/p/:code', showPoll('vote'));
   app.get('/p/:code/live', showPoll('live'));
@@ -183,7 +184,7 @@ export function createApp({
   });
 
   app.use('/api', (req, res) => res.status(404).json({ error: 'Not found.' }));
-  app.use((req, res) => res.status(404).sendFile(page('missing')));
+  app.use((req, res) => sendPage(res.status(404), 'missing'));
   app.use((err, req, res, next) => {
     if (res.headersSent) return next(err);
     const status = err.status ?? 500;

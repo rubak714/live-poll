@@ -85,6 +85,14 @@ sequenceDiagram
 `npm run drill` breaks the poll on purpose while 200 people vote.
 
 <!-- drill:start -->
+| What happens | Votes confirmed | Votes counted | Refused | Screens that agree | Until all is calm |
+| --- | --- | --- | --- | --- | --- |
+| The server crashes while everyone is voting | 200 | **200** | 0 | 200 of 200 | 4.7 s |
+| The server is restarted for an update | 200 | **200** | 0 | 200 of 200 | 1.8 s |
+| Every phone loses its signal right after tapping | 200 | **200** | 0 | 200 of 200 | 1.5 s |
+| The database is locked for one second | 200 | **200** | 0 | 200 of 200 | 4.0 s |
+| Everyone changes their mind five times | 200 | **200** | 0 | 200 of 200 | 0.2 s |
+| The host closes voting in the middle of the rush | 109 | **109** | 91 | 200 of 200 | 0.2 s |
 <!-- drill:end -->
 
 ## ✅ Tests

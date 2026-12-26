@@ -2,7 +2,8 @@ import { createApp } from './app.js';
 import { lanAddress } from './network.js';
 import { openStore } from './store.js';
 
-const { PORT = '3000', DB_PATH = 'data/polls.db', TRUST_PROXY = '0' } = process.env;
+const { DB_PATH = 'data/polls.db', TRUST_PROXY = '0' } = process.env;
+const PORT = process.argv[2] ?? process.env.PORT ?? '3000';
 const RETENTION_DAYS = 30;
 
 const store = openStore(DB_PATH);
@@ -14,7 +15,7 @@ setInterval(purge, 6 * 3_600_000).unref();
 const { server, stop } = createApp({ store, trustProxy: Number(TRUST_PROXY) });
 
 server.on('error', (err) => {
-  console.error(err.code === 'EADDRINUSE' ? `Port ${PORT} is in use. Try: PORT=3001 npm start` : err);
+  console.error(err.code === 'EADDRINUSE' ? `Port ${PORT} is in use. Try: npm start -- 3001` : err);
   process.exit(1);
 });
 server.listen(Number(PORT), () => {

@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
 import { cpSync, mkdtempSync, rmSync, symlinkSync } from 'node:fs';
+import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -27,4 +30,18 @@ test('works from a folder whose name starts with a dot', async () => {
     store.close();
     rmSync(dir, { recursive: true });
   }
+});
+
+test('a busy port gives advice instead of a stack trace', async () => {
+  const other = createServer().listen(0);
+  await once(other, 'listening');
+  const { port } = other.address();
+  const app = spawn(process.execPath, [join(project, 'src/index.js'), String(port)], { env: { ...process.env, DB_PATH: ':memory:' } });
+  let output = '';
+  app.stderr.on('data', (text) => (output += text));
+  const [exitCode] = await once(app, 'close');
+  other.close();
+  assert.equal(exitCode, 1);
+  assert.match(output, /in use\. Try: npm start -- 3001/);
+  assert.doesNotMatch(output, /at .*index\.js/);
 });

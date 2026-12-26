@@ -64,3 +64,13 @@ test('a reload keeps the vote', async () => {
   await phone.reload();
   await phone.locator('.choice[aria-pressed="true"]', { hasText: 'B' }).waitFor();
 });
+
+test('text from a poll is shown as text, never run as code', async () => {
+  const attack = '<img src=x onerror="window.hacked=1">';
+  const { code } = await createPoll(url, { question: attack, options: [attack, 'Harmless'] });
+  for (const path of [`/p/${code}`, `/p/${code}/live`]) {
+    const page = await open(path);
+    await page.getByRole('heading', { name: attack }).waitFor();
+    assert.equal(await page.evaluate(() => window.hacked), undefined);
+  }
+});

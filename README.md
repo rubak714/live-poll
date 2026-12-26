@@ -70,13 +70,22 @@ sequenceDiagram
 
 "Real-time" is easy to write in a README, so there is a test for it. `npm run loadtest -- 1000` connects 1,000 voters, has them all vote at the same moment, and checks that every screen ends on the exact totals.
 
-| Voters at once | Vote confirmed (median / p95) | All screens up to date | Exact totals | Updates sent |
-| ---: | ---: | ---: | ---: | ---: |
-| 500 | 22 / 36 ms | 108 ms | 500 of 500 | 1,000 instead of 250,000 |
-| 1,000 | 41 / 72 ms | 115 ms | 1,000 of 1,000 | 2,000 instead of 1,000,000 |
-| 2,000 | 76 / 124 ms | 154 ms | 2,000 of 2,000 | 4,000 instead of 4,000,000 |
+<!-- loadtest:start -->
+| Voters at once | Vote confirmed (typical) | Slowest 5 % | All screens up to date | Screens with exact totals | Messages sent |
+| --- | --- | --- | --- | --- | --- |
+| 500 | 24 ms | over 34 ms | 110 ms | **500 of 500** | 1,000 instead of 250,000 |
+| 1,000 | 33 ms | over 59 ms | 113 ms | **1,000 of 1,000** | 2,000 instead of 1,000,000 |
+| 2,000 | 65 ms | over 117 ms | 148 ms | **2,000 of 2,000** | 4,000 instead of 4,000,000 |
+<!-- loadtest:end -->
 
 > **The small print:** Claude ran this on a 4-core Linux machine, with the voters and the server on the same computer. Real phones on real Wi-Fi will be slower. The exact totals are the part that should never change.
+
+## 💥 What if something breaks?
+
+`npm run drill` breaks the poll on purpose while 200 people vote.
+
+<!-- drill:start -->
+<!-- drill:end -->
 
 ## ✅ Tests
 

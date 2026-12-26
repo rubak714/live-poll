@@ -95,23 +95,10 @@ Online it needs a host that supports WebSockets and keeps files on disk. Polls a
 
 </details>
 
-## 📊 Can it handle a full room?
+## 💥 What if something breaks
 
-"Real-time" is easy to write in a README, so there is a test for it. `npm run loadtest -- 1000` connects 1,000 voters, has them all vote at the same moment, and checks that every screen ends on the exact totals.
-
-<!-- loadtest:start -->
-| Voters at once | Vote confirmed (typical) | Slowest 5 % | All screens up to date | Screens with exact totals | Messages sent |
-| --- | --- | --- | --- | --- | --- |
-| 500 | 24 ms | over 34 ms | 110 ms | **500 of 500** | 1,000 instead of 250,000 |
-| 1,000 | 33 ms | over 59 ms | 113 ms | **1,000 of 1,000** | 2,000 instead of 1,000,000 |
-| 2,000 | 65 ms | over 117 ms | 148 ms | **2,000 of 2,000** | 4,000 instead of 4,000,000 |
-<!-- loadtest:end -->
-
-> **The small print:** Claude ran this on a 4-core Linux machine, with the voters and the server on the same computer. Real phones on real Wi-Fi will be slower. The exact totals are the part that should never change.
-
-## 💥 What if something breaks?
-
-`npm run drill` breaks the poll on purpose while 200 people vote.
+`npm run drill` causes trouble on purpose while 200 simulated people vote. Afterwards it compares every
+confirmed vote with the totals on every screen.
 
 <!-- drill:start -->
 | What happens | Votes confirmed | Votes counted | Refused | Screens that agree | Until all is calm |
@@ -123,6 +110,33 @@ Online it needs a host that supports WebSockets and keeps files on disk. Polls a
 | Everyone changes their mind five times | 200 | **200** | 0 | 200 of 200 | 0.2 s |
 | The host closes voting in the middle of the rush | 109 | **109** | 91 | 200 of 200 | 0.2 s |
 <!-- drill:end -->
+
+"Refused" is correct here: those votes came after the host had closed the poll, and the phones said so.
+
+## 📊 Results
+
+`npm run loadtest` lets everybody vote at the same moment.
+
+<!-- loadtest:start -->
+| Voters at once | Vote confirmed (typical) | Slowest 5 % | All screens up to date | Screens with exact totals | Messages sent |
+| --- | --- | --- | --- | --- | --- |
+| 500 | 24 ms | over 34 ms | 110 ms | **500 of 500** | 1,000 instead of 250,000 |
+| 1,000 | 33 ms | over 59 ms | 113 ms | **1,000 of 1,000** | 2,000 instead of 1,000,000 |
+| 2,000 | 65 ms | over 117 ms | 148 ms | **2,000 of 2,000** | 4,000 instead of 4,000,000 |
+<!-- loadtest:end -->
+
+The scripts write both tables, nobody types them. **The small print:** Claude ran them, with the server and
+all voters on one Linux computer with 4 cores. Real phones in real Wi-Fi will be slower. The exact totals are
+the part that must not change.
+
+## 🧪 Experiments
+
+| Question | Answer |
+|---|---|
+| Can every page count the votes itself? | [No. After short breaks in the connection, half of the screens were wrong, and none noticed](docs/EXPERIMENTS.md#who-should-count-the-votes) |
+| How often should the server send new totals? | [Every 100 ms: 9,300 messages instead of 88,800, and a vote still appears after about 50 ms](docs/EXPERIMENTS.md#how-long-should-the-server-wait-between-two-updates) |
+
+![Two bar charts: longer pauses need fewer messages, but a vote appears later](docs/diagrams/update-interval.svg)
 
 ## ✅ Tests
 

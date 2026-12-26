@@ -30,7 +30,7 @@ flowchart TD
 | "Too many changes" | more than 15 taps in 10 seconds | wait a few seconds |
 | No "Close voting" button | this is not the browser that made the poll | use the browser that made it |
 | `A vote could not be saved: database is locked` | another program is writing to the database | close it. The phones repeat their votes |
-| `Can't find Chrome` in the browser tests | Chrome is somewhere else | set `CHROME_PATH` |
+| The browser tests do not find Chrome | it is not in the usual folder | set `CHROME_PATH` |
 
 ## Is the server healthy?
 

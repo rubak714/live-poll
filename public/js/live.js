@@ -1,6 +1,7 @@
 import { hostKey, post } from './api.js';
 import { connect, pollCode } from './connection.js';
-import { createResultsChart, headline, share } from './results.js';
+import { createResultsChart } from './results.js';
+import { headline, share } from './words.js';
 
 const $ = (id) => document.getElementById(id);
 const chart = createResultsChart($('chart'), { large: true });

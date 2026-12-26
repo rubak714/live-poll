@@ -1,5 +1,6 @@
 import { connect, pollCode } from './connection.js';
-import { createResultsChart, headline, letter } from './results.js';
+import { createResultsChart } from './results.js';
+import { headline, letter } from './words.js';
 
 const $ = (id) => document.getElementById(id);
 const choices = $('choices');

@@ -1,4 +1,8 @@
 import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
 import { createCoalescer } from '../src/limits.js';
 import { lanAddress, shareOrigin } from '../src/network.js';
@@ -41,4 +45,26 @@ test('old polls are purged together with their votes', () => {
   assert.equal(store.getState(code), null);
   assert.equal(store.vote(code, 'someone', 0), 'not_found');
   store.close();
+});
+
+test('a vote waits for a short lock instead of failing', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'live-poll-'));
+  const path = join(dir, 'polls.db');
+  const store = openStore(path);
+  const { code } = store.createPoll({ question: 'q', options: ['a', 'b'] });
+  const lock = spawn(process.execPath, ['--input-type=module', '-e', `
+    import { DatabaseSync } from 'node:sqlite';
+    const db = new DatabaseSync(${JSON.stringify(path)});
+    db.exec('BEGIN IMMEDIATE');
+    console.log('locked');
+    setTimeout(() => db.exec('ROLLBACK'), 200);
+  `]);
+  return new Promise((resolve) => lock.stdout.once('data', resolve)).then(async () => {
+    const started = performance.now();
+    assert.equal(store.vote(code, 'someone', 0), null);
+    assert.ok(performance.now() - started > 50, 'the vote had to wait');
+    await new Promise((resolve) => lock.once('exit', resolve));
+    store.close();
+    rmSync(dir, { recursive: true });
+  });
 });

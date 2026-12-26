@@ -23,6 +23,7 @@ export function openStore(path) {
   db.exec(`
     PRAGMA journal_mode = WAL;
     PRAGMA synchronous = NORMAL;
+    PRAGMA busy_timeout = 500;
     CREATE TABLE IF NOT EXISTS polls (
       code       TEXT PRIMARY KEY,
       question   TEXT NOT NULL,

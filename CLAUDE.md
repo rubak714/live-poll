@@ -70,6 +70,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 - The server is the only place votes are counted. Pages draw the totals they receive and never add to them.
 - A vote is one row per voter per poll. Keep it that way, so a resent vote can't count twice.
-- Before you finish: `npm test`. If you changed voting or broadcasting, also run `npm run loadtest -- 1000`.
+- Before you finish: `npm test`. If you changed voting or broadcasting, also run `npm run drill` and `npm run loadtest -- 1000`.
+- If you changed a page, also run `npm run test:browser` and `npm run screenshots`.
 
 _The sections above "This project" are copied from [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) (MIT)._

@@ -1,7 +1,7 @@
 import { hostKey, post } from './api.js';
 import { connect, pollCode } from './connection.js';
 import { createResultsChart } from './results.js';
-import { headline, share } from './words.js';
+import { headline, percentages } from './words.js';
 
 const $ = (id) => document.getElementById(id);
 const chart = createResultsChart($('chart'), { large: true });
@@ -19,11 +19,12 @@ connect({
     $('voting').dataset.open = open;
     $('toggle').textContent = open ? 'Close voting' : 'Reopen voting';
     chart.draw(state);
+    const percent = percentages(state.counts);
     $('table').replaceChildren(
       ...state.options.map((option, i) => {
         const row = document.createElement('tr');
         row.append(
-          ...[option, state.counts[i].toLocaleString(), `${share(state.counts[i], state.total)}%`].map((text) =>
+          ...[option, state.counts[i].toLocaleString(), `${percent[i]}%`].map((text) =>
             Object.assign(document.createElement('td'), { textContent: text }),
           ),
         );

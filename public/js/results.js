@@ -1,5 +1,5 @@
 /* global Chart */
-import { letter, plural, share } from './words.js';
+import { letter, percentages, plural } from './words.js';
 
 const FONT = "'Bricolage Grotesque', system-ui, sans-serif";
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -46,6 +46,7 @@ export function createResultsChart(canvas, { large = false } = {}) {
       if (!state) return;
       const { ctx, chartArea: area } = chart;
       const { text, bar } = size();
+      const percent = percentages(state.counts);
       ctx.save();
       chart.getDatasetMeta(0).data.forEach((element, i) => {
         const top = element.y - bar / 2;
@@ -54,7 +55,7 @@ export function createResultsChart(canvas, { large = false } = {}) {
         ctx.roundRect(area.left, top, area.width, bar, 4);
         ctx.fill();
 
-        const value = `${plural(state.counts[i], 'vote')} · ${share(state.counts[i], state.total)}%`;
+        const value = `${plural(state.counts[i], 'vote')} · ${percent[i]}%`;
         const baseline = top - text * 0.6;
         ctx.fillStyle = color('--ink');
         ctx.font = `600 ${text}px ${FONT}`;
@@ -119,13 +120,14 @@ export function createResultsChart(canvas, { large = false } = {}) {
 
   return {
     draw(next) {
+      const percent = percentages(next.counts);
       state = next;
       layout();
       chart.data.labels = next.options;
       chart.data.datasets[0].data = next.counts.map((n) => (next.total ? (n / next.total) * 100 : 0));
       canvas.setAttribute(
         'aria-label',
-        next.options.map((o, i) => `${o}: ${plural(next.counts[i], 'vote')}, ${share(next.counts[i], next.total)}%`).join('. '),
+        next.options.map((o, i) => `${o}: ${plural(next.counts[i], 'vote')}, ${percent[i]}%`).join('. '),
       );
       chart.update();
     },

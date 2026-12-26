@@ -17,6 +17,19 @@
   --track: #e6e4f3;
   --danger: #b3261e;
   --on-danger: #ffffff;
+
+  /* One colour per answer, in an order that colour-blind people can tell apart. */
+  --on-answer: #0b0b14;
+  --answer-1: #257de0;
+  --answer-2: #f47230;
+  --answer-3: #00b894;
+  --answer-4: #f2a600;
+  --answer-5: #ee7fac;
+  --answer-6: #008a17;
+  --answer-7: #6a4ce2;
+  --answer-8: #ec4647;
+  --on-answer-6: #ffffff;
+  --on-answer-7: #ffffff;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -30,6 +43,16 @@
     --track: #2b2849;
     --danger: #ff8a80;
     --on-danger: #131222;
+    --answer-1: #338ced;
+    --answer-2: #e76624;
+    --answer-3: #00a888;
+    --answer-4: #d28e05;
+    --answer-5: #e24d8b;
+    --answer-6: #0aac23;
+    --answer-7: #9887ef;
+    --answer-8: #eb6263;
+    --on-answer-6: #0b0b14;
+    --on-answer-7: #0b0b14;
   }
 }
 

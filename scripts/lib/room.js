@@ -26,6 +26,7 @@ export async function startServer({ port = 3999, env = {} } = {}) {
     });
   }
   async function kill(signal = 'SIGKILL') {
+    if (child.exitCode !== null || child.signalCode) return; // Ctrl+C also reaches the server
     const gone = new Promise((resolve) => child.once('exit', resolve));
     child.kill(signal);
     await gone;

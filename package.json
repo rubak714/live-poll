@@ -13,6 +13,7 @@
     "dev": "node --disable-warning=ExperimentalWarning --watch src/index.js",
     "test": "node --test test/*.test.js",
     "loadtest": "node --disable-warning=ExperimentalWarning scripts/loadtest.js",
+    "demo": "node --disable-warning=ExperimentalWarning scripts/demo.js",
     "drill": "node --disable-warning=ExperimentalWarning scripts/drill.js",
     "test:browser": "node --disable-warning=ExperimentalWarning --test test/browser/*.test.js"
   },

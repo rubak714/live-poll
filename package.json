@@ -14,6 +14,7 @@
     "test": "node --test test/*.test.js",
     "loadtest": "node --disable-warning=ExperimentalWarning scripts/loadtest.js",
     "demo": "node --disable-warning=ExperimentalWarning scripts/demo.js",
+    "experiment:counting": "node --disable-warning=ExperimentalWarning experiments/who-counts.js",
     "backup": "node --disable-warning=ExperimentalWarning src/backup.js",
     "screenshots": "node --disable-warning=ExperimentalWarning scripts/screenshots.js",
     "drill": "node --disable-warning=ExperimentalWarning scripts/drill.js",

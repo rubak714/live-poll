@@ -17,7 +17,7 @@ So this experiment does what phones do: half of the 100 screens lose their conne
 | Does it repair itself? | no, not before a reload | yes, with the next update |
 <!-- counting:end -->
 
-A page that counts for itself never notices what it missed. It keeps showing a number that looks fine.
+All 50 screens that lost their connection stayed wrong. A page that counts for itself never notices what it missed. It keeps showing a number that looks fine.
 That is why the server counts here, and why every update carries all totals and not only the change.
 
 Repeat it: `npm run experiment:counting`

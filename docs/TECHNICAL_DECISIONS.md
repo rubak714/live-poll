@@ -4,7 +4,7 @@ Claude made these decisions. The reasons are written down so that they can be qu
 
 | Decision | The other way | Why | The price |
 |---|---|---|---|
-| **The server counts** | every page adds up the votes | a page that misses one message is wrong for good. [Measured: 50 of 100 screens](EXPERIMENTS.md#who-should-count-the-votes) | every update carries all totals |
+| **The server counts** | every page adds up the votes | a page that misses one message is wrong for good. [Measured: all 50 screens that lost their connection for a moment](EXPERIMENTS.md#who-should-count-the-votes) | every update carries all totals |
 | **A vote is a row, not a +1** | a counter for each answer | a vote that arrives twice replaces itself, so repeating is safe | the server counts rows for every update |
 | **The phone repeats until it hears "ok"** | send once and hope | a phone in a crowded room loses its connection | a vote can arrive late |
 | **Updates in groups, 100 ms apart** | an update after every vote | [9,300 messages instead of 88,800](EXPERIMENTS.md#how-long-should-the-server-wait-between-two-updates) | a vote appears about 50 ms later |

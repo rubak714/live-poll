@@ -133,7 +133,7 @@ the part that must not change.
 
 | Question | Answer |
 |---|---|
-| Can every page count the votes itself? | [No. After short breaks in the connection, half of the screens were wrong, and none noticed](docs/EXPERIMENTS.md#who-should-count-the-votes) |
+| Can every page count the votes itself? | [No. Every screen that lost its connection for a moment stayed wrong, and none noticed](docs/EXPERIMENTS.md#who-should-count-the-votes) |
 | How often should the server send new totals? | [Every 100 ms: 9,300 messages instead of 88,800, and a vote still appears after about 50 ms](docs/EXPERIMENTS.md#how-long-should-the-server-wait-between-two-updates) |
 
 ![Two bar charts: longer pauses need fewer messages, but a vote appears later](docs/diagrams/update-interval.svg)

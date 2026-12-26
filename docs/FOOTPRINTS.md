@@ -12,7 +12,7 @@ defects. Every claim links to a test, a report or an experiment.
 
 | Question | Tempting answer | What the experiment said |
 |---|---|---|
-| Can every page count the votes itself? | yes, adding one is easy | [half of the screens were wrong, and none of them noticed](EXPERIMENTS.md#who-should-count-the-votes) |
+| Can every page count the votes itself? | yes, adding one is easy | [every screen that lost its connection for a moment stayed wrong, and none noticed](EXPERIMENTS.md#who-should-count-the-votes) |
 | Should the server send every vote at once? | faster is always better | [88,800 messages for 300 votes. A pause of 100 ms needs 9,300](EXPERIMENTS.md#how-long-should-the-server-wait-between-two-updates) |
 
 ## 🏛️ The failure museum

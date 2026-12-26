@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Real-time polls: people vote on their phones and the chart moves on every open screen.",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=22.13"

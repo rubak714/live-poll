@@ -1,22 +1,30 @@
 # 🗳️ Live Poll
 
-**Ask a question, put the QR code on the big screen, and watch the chart move as people vote on their phones.**
+**Does every screen in the room show the same number?** Ask a question, put the QR code on the big screen,
+and watch the chart move while people vote on their phones. Then crash the server and see what is lost.
 
-[Try it](#-try-it) ·
-[How it works](#-how-it-works) ·
-[Load test](#-can-it-handle-a-full-room) ·
-[Who did what](#-how-this-was-built-honestly) ·
-[Limits](#-what-it-cannot-do)
+[![CI](https://github.com/rubak714/live-poll/actions/workflows/ci.yml/badge.svg)](https://github.com/rubak714/live-poll/actions/workflows/ci.yml)
+![Node.js 22 and 24](https://img.shields.io/badge/node.js-22%20%7C%2024-5FA04E?logo=nodedotjs&logoColor=white)
+![Socket.IO](https://img.shields.io/badge/socket.io-4-010101?logo=socketdotio&logoColor=white)
+![Express 5](https://img.shields.io/badge/express-5-6D28D9?logo=express&logoColor=white)
+![SQLite](https://img.shields.io/badge/sqlite-built%20in-0369A1?logo=sqlite&logoColor=white)
+![Chart.js](https://img.shields.io/badge/chart.js-4-BE185D?logo=chartdotjs&logoColor=white)
+![Docker](https://img.shields.io/badge/docker-ready-2496ED?logo=docker&logoColor=white)
+![37 tests pass](https://img.shields.io/badge/tests-37%20passing-0aac23)
+![Simulated voters](https://img.shields.io/badge/voters-simulated-D97706)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0F766E)](LICENSE)
 
-![The big screen: a question, a bar for each answer, and a QR code to join](docs/screenshots/big-screen.png)
+![The big screen: a question, tiles with votes and screens, a coloured bar for each answer, and a QR code](docs/screenshots/big-screen.png)
 
-<img src="docs/screenshots/phone-after.png" alt="The voting page on a phone, with the chosen answer highlighted and the results below" width="300">
+> [!IMPORTANT]
+> **All voters in the pictures and results are simulated.** An AI assistant wrote the code, and I say
+> [exactly which parts are mine](docs/AI_ASSISTANCE.md).
 
 ## 👋 Hi, I am Rubaiya
 
 I am a Master's graduate in IT, based in Germany, and I am into machine learning and IT infrastructure. Live Poll is one of seven weekend projects I picked from a coding guide. The guide asks for one question with four buttons. I wanted something more advanced, so this version lets anyone make their own poll and share it with a QR code.
 
-> **To be clear from the start:** Claude, an AI assistant, wrote the code, the tests and the first version of this page. [Who did what](#-how-this-was-built-honestly) has the details.
+> **To be clear from the start:** Claude, an AI assistant, wrote the code, the tests and the first version of this page. [Who did what](docs/AI_ASSISTANCE.md) has the details.
 
 ## ✨ What it does
 

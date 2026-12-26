@@ -30,27 +30,6 @@ connect({
   onChoice() {},
 });
 
-// ---- Sharing --------------------------------------------------------------
-
-$('code').textContent = pollCode;
-$('qr').src = `/api/polls/${pollCode}/qr.svg`;
-$('csv').href = `/api/polls/${pollCode}/results.csv`;
-
-const { url } = await fetch(`/api/polls/${pollCode}/share`).then((res) => res.json());
-$('share-url').href = url;
-$('share-url').textContent = url.replace(/^https?:\/\//, '');
-$('copy').addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(url);
-    $('copy').textContent = 'Link copied';
-  } catch {
-    // Browsers only allow the clipboard on HTTPS and localhost.
-    getSelection().selectAllChildren($('share-url'));
-    $('copy').textContent = 'Link selected, copy it';
-  }
-  setTimeout(() => ($('copy').textContent = 'Copy link'), 2000);
-});
-
 // ---- Host controls, only in the browser that made the poll ----------------
 
 const token = localStorage.getItem(hostKey(pollCode));
@@ -69,4 +48,28 @@ $('reset').addEventListener('click', () => $('confirm-reset').showModal());
 $('confirm-reset').addEventListener('close', (event) => {
   if (event.target.returnValue === 'reset') hostAction('reset');
   event.target.returnValue = '';
+});
+
+// ---- Sharing --------------------------------------------------------------
+
+$('code').textContent = pollCode;
+$('qr').src = `/api/polls/${pollCode}/qr.svg`;
+$('csv').href = `/api/polls/${pollCode}/results.csv`;
+
+// Without an answer, this page's own address is still a good guess.
+const { url } = await fetch(`/api/polls/${pollCode}/share`)
+  .then((res) => res.json())
+  .catch(() => ({ url: `${location.origin}/p/${pollCode}` }));
+$('share-url').href = url;
+$('share-url').textContent = url.replace(/^https?:\/\//, '');
+$('copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(url);
+    $('copy').textContent = 'Link copied';
+  } catch {
+    // Browsers only allow the clipboard on HTTPS and localhost.
+    getSelection().selectAllChildren($('share-url'));
+    $('copy').textContent = 'Link selected, copy it';
+  }
+  setTimeout(() => ($('copy').textContent = 'Copy link'), 2000);
 });

@@ -104,3 +104,8 @@ test('only the host sees the controls, and they work', async () => {
   await host.click('dialog >> .danger');
   await phone.getByText('Tap an answer to vote').waitFor();
 });
+
+test('the host controls appear even when the share link fails to load', async () => {
+  const { page } = await openAsHost((p) => p.route('**/share', (route) => route.abort()));
+  await page.getByRole('button', { name: 'Close voting' }).waitFor();
+});

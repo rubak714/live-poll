@@ -5,6 +5,8 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const darkMode = matchMedia('(prefers-color-scheme: dark)');
 
 export const plural = (n, word) => `${n.toLocaleString()} ${word}${n === 1 ? '' : 's'}`;
+/** A, B, C... so that nobody has to rely on the colour alone. */
+export const letter = (i) => String.fromCharCode(65 + i);
 export const share = (n, total) => (total ? Math.round((n / total) * 100) : 0);
 
 /** One sentence that says what the chart shows. */
@@ -75,12 +77,23 @@ export function createResultsChart(canvas, { large = false } = {}) {
         ctx.font = `600 ${text}px ${FONT}`;
         ctx.textAlign = 'right';
         ctx.fillText(value, area.right, baseline);
-        const room = area.width - ctx.measureText(value).width - text;
+        const badge = text * 1.35;
+        const indent = badge + text * 0.5;
+        const room = area.width - ctx.measureText(value).width - text - indent;
         ctx.textAlign = 'left';
         const lines = wrap(ctx, state.options[i], room);
         lines.forEach((line, n) => {
-          ctx.fillText(line, area.left, baseline - (lines.length - 1 - n) * text * 1.15);
+          ctx.fillText(line, area.left + indent, baseline - (lines.length - 1 - n) * text * 1.15);
         });
+
+        ctx.fillStyle = color(`--answer-${i + 1}`);
+        ctx.beginPath();
+        ctx.roundRect(area.left, baseline - badge * 0.76, badge, badge, 5);
+        ctx.fill();
+        ctx.fillStyle = color(`--on-answer-${i + 1}`) || color('--on-answer');
+        ctx.font = `700 ${text * 0.85}px ${FONT}`;
+        ctx.textAlign = 'center';
+        ctx.fillText(letter(i), area.left + badge / 2, baseline - badge * 0.02);
       });
       ctx.restore();
     },

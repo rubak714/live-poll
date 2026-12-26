@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 420" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t">
+<title id="t">Shorter pauses show a vote sooner but need more messages. 100 milliseconds is the chosen pause.</title>
+<rect width="1100" height="420" rx="20" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="40" y="46" font-size="20" font-weight="700" fill="#0F172A">How long should the server wait between two updates?</text>
+<text x="40" y="88" font-size="17" font-weight="700" fill="#6D28D9">A vote appears after (typical)</text>
+<text x="118" y="135" font-size="15" fill="#334155" text-anchor="end" font-weight="400">no pause</text>
+<rect x="130" y="118" width="3.0" height="24" rx="4" fill="#6D28D9" opacity="0.45"/>
+<text x="141" y="135" font-size="15" fill="#0F172A" font-weight="400">2 ms</text>
+<text x="118" y="179" font-size="15" fill="#334155" text-anchor="end" font-weight="400">20 ms</text>
+<rect x="130" y="162" width="7.5" height="24" rx="4" fill="#6D28D9" opacity="0.45"/>
+<text x="145.47827592672533" y="179" font-size="15" fill="#0F172A" font-weight="400">12 ms</text>
+<text x="118" y="223" font-size="15" fill="#334155" text-anchor="end" font-weight="400">50 ms</text>
+<rect x="130" y="206" width="15.8" height="24" rx="4" fill="#6D28D9" opacity="0.45"/>
+<text x="153.8491368404134" y="223" font-size="15" fill="#0F172A" font-weight="400">26 ms</text>
+<text x="118" y="267" font-size="15" fill="#334155" text-anchor="end" font-weight="700">100 ms</text>
+<rect x="130" y="250" width="30.6" height="24" rx="4" fill="#6D28D9" opacity="1"/>
+<text x="168.6339160432189" y="267" font-size="15" fill="#0F172A" font-weight="700">51 ms</text>
+<text x="118" y="311" font-size="15" fill="#334155" text-anchor="end" font-weight="400">250 ms</text>
+<rect x="130" y="294" width="80.5" height="24" rx="4" fill="#6D28D9" opacity="0.45"/>
+<text x="218.5168643522786" y="311" font-size="15" fill="#0F172A" font-weight="400">134 ms</text>
+<text x="118" y="355" font-size="15" fill="#334155" text-anchor="end" font-weight="400">1000 ms</text>
+<rect x="130" y="338" width="330.0" height="24" rx="4" fill="#6D28D9" opacity="0.45"/>
+<text x="468" y="355" font-size="15" fill="#0F172A" font-weight="400">550 ms</text>
+<text x="575" y="88" font-size="17" font-weight="700" fill="#C2410C">Messages for 300 votes</text>
+<text x="653" y="135" font-size="15" fill="#334155" text-anchor="end" font-weight="400">no pause</text>
+<rect x="665" y="118" width="330.0" height="24" rx="4" fill="#C2410C" opacity="0.45"/>
+<text x="1003" y="135" font-size="15" fill="#0F172A" font-weight="400">88,800</text>
+<text x="653" y="179" font-size="15" fill="#334155" text-anchor="end" font-weight="400">20 ms</text>
+<rect x="665" y="162" width="156.1" height="24" rx="4" fill="#C2410C" opacity="0.45"/>
+<text x="829.081081081081" y="179" font-size="15" fill="#0F172A" font-weight="400">42,000</text>
+<text x="653" y="223" font-size="15" fill="#334155" text-anchor="end" font-weight="400">50 ms</text>
+<rect x="665" y="206" width="68.0" height="24" rx="4" fill="#C2410C" opacity="0.45"/>
+<text x="741.0067567567568" y="223" font-size="15" fill="#0F172A" font-weight="400">18,300</text>
+<text x="653" y="267" font-size="15" fill="#334155" text-anchor="end" font-weight="700">100 ms</text>
+<rect x="665" y="250" width="34.6" height="24" rx="4" fill="#C2410C" opacity="1"/>
+<text x="707.5608108108108" y="267" font-size="15" fill="#0F172A" font-weight="700">9,300</text>
+<text x="653" y="311" font-size="15" fill="#334155" text-anchor="end" font-weight="400">250 ms</text>
+<rect x="665" y="294" width="14.5" height="24" rx="4" fill="#C2410C" opacity="0.45"/>
+<text x="687.4932432432432" y="311" font-size="15" fill="#0F172A" font-weight="400">3,900</text>
+<text x="653" y="355" font-size="15" fill="#334155" text-anchor="end" font-weight="400">1000 ms</text>
+<rect x="665" y="338" width="4.5" height="24" rx="4" fill="#C2410C" opacity="0.45"/>
+<text x="677.4594594594595" y="355" font-size="15" fill="#0F172A" font-weight="400">1,200</text>
+<text x="40" y="402" font-size="14" fill="#475569">Bold: the pause this app uses. 300 simulated voters within three seconds, server and voters on one computer.</text>
+</svg>

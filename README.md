@@ -150,6 +150,28 @@ the part that must not change.
 GitHub runs them on every push, the server tests also on Windows. What passed, and what nobody has tried yet:
 [test results](docs/TEST_RESULTS.md)
 
+## 👣 Rubaiya's Engineering Footprints
+
+The way to this version, with its wrong turns. The [whole page](docs/FOOTPRINTS.md) takes three minutes.
+
+| | |
+|---|---|
+| 🌱 **Curiosity before code** | Two questions that got an experiment instead of an opinion |
+| 🏛️ **The failure museum** | Four real defects, all found while every test was green |
+| 🌩️ **What if everything breaks?** | Why repeating a vote is safe |
+| 💬 **My requests that changed the project** | From four buttons to a crash drill |
+
+## 🐞 What went wrong on the way
+
+These are real defects that were found and fixed in this project:
+
+| Defect | How it was found | What changed |
+|---|---|---|
+| [One locked database stopped the server for everyone](docs/defects/01-one-lock-stops-the-server.md) | locking it on purpose | the vote waits, and the phone repeats it |
+| [Every page was "not found" in a folder with a dot](docs/defects/02-the-folder-with-a-dot.md) | starting a copy in an odd place | only the project folder is checked |
+| [The host could not close the poll](docs/defects/03-the-missing-close-button.md) | reading the code | the buttons no longer wait for the share link |
+| [The chart added up to 101 %](docs/defects/04-one-hundred-and-one-percent.md) | adding up a screenshot | leftover points are shared out fairly |
+
 ## 🚧 What it cannot do
 
 - Polls are deleted 30 days after they are made.

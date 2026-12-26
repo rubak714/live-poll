@@ -1,5 +1,6 @@
 // Breaks the poll on purpose and checks that no vote is lost or counted twice.
 // Usage: npm run drill
+import { DatabaseSync } from 'node:sqlite';
 import { createPoll, openScreens, sleep, startServer, until } from './lib/room.js';
 
 const VOTERS = 200;
@@ -44,6 +45,18 @@ const drills = {
     return confirmed(choices, replies);
   },
 
+  'The server is restarted for an update': async (server, poll, screens) => {
+    const choices = screens.map(pick);
+    const votes = screens.map(async (s, i) => {
+      await sleep(Math.random() * 400);
+      return s.vote(choices[i]);
+    });
+    await sleep(200);
+    await server.kill('SIGTERM');
+    await server.start();
+    return confirmed(choices, await Promise.all(votes));
+  },
+
   'Every phone loses its signal right after tapping': async (server, poll, screens) => {
     const choices = screens.map(pick);
     const votes = screens.map((s, i) => {
@@ -53,6 +66,17 @@ const drills = {
     });
     const replies = await Promise.all(votes);
     return confirmed(choices, replies);
+  },
+
+  'The database is locked for one second': async (server, poll, screens) => {
+    const other = new DatabaseSync(server.dbPath);
+    other.exec('BEGIN IMMEDIATE');
+    const choices = screens.map(pick);
+    const votes = screens.map((s, i) => s.vote(choices[i]));
+    await sleep(1000);
+    other.exec('ROLLBACK');
+    other.close();
+    return confirmed(choices, await Promise.all(votes));
   },
 
   'Everyone changes their mind five times': async (server, poll, screens) => {

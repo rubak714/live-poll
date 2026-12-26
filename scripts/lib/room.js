@@ -13,11 +13,12 @@ const SERVER = fileURLToPath(new URL('../../src/index.js', import.meta.url));
 /** Starts a server on a temporary database. It can be killed and started again. */
 export async function startServer({ port = 3999, env = {} } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'live-poll-'));
+  const dbPath = join(dir, 'polls.db');
   let child;
 
   async function start() {
     child = spawn(process.execPath, ['--disable-warning=ExperimentalWarning', SERVER], {
-      env: { ...process.env, PORT: port, DB_PATH: join(dir, 'polls.db'), ...env },
+      env: { ...process.env, PORT: port, DB_PATH: dbPath, ...env },
       stdio: ['ignore', 'pipe', 'inherit'],
     });
     await new Promise((resolve, reject) => {
@@ -34,6 +35,7 @@ export async function startServer({ port = 3999, env = {} } = {}) {
 
   await start();
   return {
+    dbPath,
     url: `http://127.0.0.1:${port}`,
     start,
     kill,

@@ -105,7 +105,7 @@ export function createResultsChart(canvas, { large = false } = {}) {
     const { bar, row } = size();
     box.style.height = `${state.options.length * row}px`;
     chart.data.datasets[0].barThickness = bar;
-    chart.data.datasets[0].backgroundColor = color('--accent');
+    chart.data.datasets[0].backgroundColor = state.options.map((_, i) => color(`--answer-${i + 1}`));
   }
   const redraw = () => {
     layout();

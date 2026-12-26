@@ -187,15 +187,30 @@ fieldset { border: 0; padding: 0; }
   cursor: pointer;
 }
 .choice::before {
-  content: '';
+  content: attr(data-letter) / '';
   flex: none;
-  width: 24px;
-  height: 24px;
-  border: 2px solid var(--muted);
-  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--answer);
+  color: var(--on);
+  font-weight: 700;
 }
-.choice[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.choice[aria-pressed='true']::before { border: 7px solid var(--on-accent); }
+.choice::after {
+  content: '✓' / '';
+  margin-left: auto;
+  font-size: 1.4rem;
+  font-weight: 800;
+  visibility: hidden;
+}
+.choice[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--answer) 16%, var(--surface));
+  border-color: var(--answer);
+  box-shadow: 0 0 0 1.5px var(--answer);
+}
+.choice[aria-pressed='true']::after { visibility: visible; }
 .choice:disabled { cursor: default; }
 .choice:disabled:not([aria-pressed='true']) { opacity: 0.65; }
 .message { color: var(--muted); }

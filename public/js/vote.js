@@ -1,5 +1,5 @@
 import { connect, pollCode } from './connection.js';
-import { createResultsChart, headline } from './results.js';
+import { createResultsChart, headline, letter } from './results.js';
 
 const $ = (id) => document.getElementById(id);
 const choices = $('choices');
@@ -40,6 +40,9 @@ function render(problem = '') {
     choices.replaceChildren(
       ...state.options.map((text, i) => {
         const button = Object.assign(document.createElement('button'), { type: 'button', className: 'choice', textContent: text });
+        button.dataset.letter = letter(i);
+        button.style.setProperty('--answer', `var(--answer-${i + 1})`);
+        button.style.setProperty('--on', `var(--on-answer-${i + 1}, var(--on-answer))`);
         button.addEventListener('click', () => vote(i));
         return button;
       }),

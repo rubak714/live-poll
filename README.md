@@ -20,6 +20,17 @@ and watch the chart move while people vote on their phones. Then crash the serve
 > **All voters in the pictures and results are simulated.** An AI assistant wrote the code, and I say
 > [exactly which parts are mine](docs/AI_ASSISTANCE.md).
 
+⏱️ **In a hurry?** Look at the [drill](#-what-if-something-breaks), one
+[defect report](docs/defects/01-one-lock-stops-the-server.md) and the [experiments](#-experiments).
+
+| 🔎 Understand | 🛠️ Use | ✅ Check |
+|---|---|---|
+| [The problem](#-the-problem) | [Start it](#-start-it) | [What if something breaks](#-what-if-something-breaks) |
+| [How it works](#-how-it-works) | [What you can do](#-what-you-can-do) | [Results](#-results) |
+| [Decisions](#-decisions-and-their-price) | [Troubleshooting](docs/TROUBLESHOOTING.md) | [Tests](#-tests) |
+| [Engineering Footprints](#-rubaiyas-engineering-footprints) | [Security](#-security) | [What went wrong](#-what-went-wrong-on-the-way) |
+| [Who made this](#-who-made-this) | [Changelog](CHANGELOG.md) | [Limits](#-limits-and-next-steps) |
+
 ## 🧭 The problem
 
 I picked this from a guide with weekend projects. The guide asks for one question with four buttons, and I

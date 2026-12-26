@@ -1,7 +1,7 @@
 FROM node:24-alpine
 WORKDIR /app
 ENV NODE_ENV=production DB_PATH=/data/polls.db
-COPY package.json package-lock.json ./
+COPY package.json package-lock.json .npmrc ./
 RUN npm ci --omit=dev && mkdir /data && chown node /data
 COPY src ./src
 COPY public ./public

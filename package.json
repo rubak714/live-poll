@@ -12,7 +12,8 @@
     "start": "node --disable-warning=ExperimentalWarning src/index.js",
     "dev": "node --disable-warning=ExperimentalWarning --watch src/index.js",
     "test": "node --test test/*.test.js",
-    "loadtest": "node --disable-warning=ExperimentalWarning scripts/loadtest.js"
+    "loadtest": "node --disable-warning=ExperimentalWarning scripts/loadtest.js",
+    "drill": "node --disable-warning=ExperimentalWarning scripts/drill.js"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^6.0.0",

@@ -1,6 +1,7 @@
 // The real pages in a real Chrome. Run with: npm run test:browser
 import assert from 'node:assert/strict';
 import { after, afterEach, before, test } from 'node:test';
+import axe from 'axe-core';
 import { BIG_SCREEN, openChrome, PHONE } from '../../scripts/lib/browser.js';
 import { createPoll } from '../../scripts/lib/room.js';
 import { createApp } from '../../src/app.js';
@@ -108,4 +109,28 @@ test('only the host sees the controls, and they work', async () => {
 test('the host controls appear even when the share link fails to load', async () => {
   const { page } = await openAsHost((p) => p.route('**/share', (route) => route.abort()));
   await page.getByRole('button', { name: 'Close voting' }).waitFor();
+});
+
+/** Checks a page with axe, the accessibility checker, in light and dark mode. */
+async function accessible(page, name) {
+  await page.evaluate(axe.source);
+  for (const colorScheme of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    const { violations } = await page.evaluate(() => window.axe.run());
+    const found = violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`);
+    assert.deepEqual(found, [], `${name}, ${colorScheme}`);
+  }
+}
+
+test('every page passes the accessibility check, light and dark', async () => {
+  const { page: host, code } = await openAsHost();
+  const phone = await open(`/p/${code}`);
+  await answer(phone, 'A').waitFor();
+  await accessible(phone, 'before voting');
+  await answer(phone, 'A').click();
+  await host.getByText('1 vote, A is ahead').waitFor();
+  await accessible(phone, 'after voting');
+  await accessible(host, 'big screen');
+  await accessible(await open('/'), 'home');
+  await accessible(await open('/p/AAAAA'), 'missing poll');
 });

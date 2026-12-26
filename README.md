@@ -140,23 +140,15 @@ the part that must not change.
 
 ## ✅ Tests
 
-```bash
-npm test
-```
+| Level | What it checks | Command |
+|---|---|---|
+| Server | votes, late joiners, two tabs, restart, host rights, bad input, links in the documents | `npm test` |
+| Browser | the real pages in Chrome, hidden code, accessibility in light and dark | `npm run test:browser` |
+| Whole system | six kinds of trouble, exact totals | `npm run drill` |
+| Load | thousands of votes at once | `npm run loadtest` |
 
-The tests start a real server and connect real Socket.IO clients. They cover late joiners, changed votes, two tabs, 200 people voting at once, restarts, host permissions and bad input.
-
-## 🔧 Settings
-
-All are optional environment variables.
-
-| Name | Default | What it does |
-| --- | --- | --- |
-| `PORT` | `3000` | Port to listen on |
-| `DB_PATH` | `data/polls.db` | Where polls and votes are stored |
-| `TRUST_PROXY` | `0` | Number of proxies in front of the app. Most hosting services need `1`, so the QR code shows the public address |
-
-To put it online, use a host that supports WebSockets and keeps files on disk, and set `TRUST_PROXY`.
+GitHub runs them on every push, the server tests also on Windows. What passed, and what nobody has tried yet:
+[test results](docs/TEST_RESULTS.md)
 
 ## 🚧 What it cannot do
 

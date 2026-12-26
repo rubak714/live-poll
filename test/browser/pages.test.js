@@ -74,3 +74,33 @@ test('text from a poll is shown as text, never run as code', async () => {
     assert.equal(await page.evaluate(() => window.hacked), undefined);
   }
 });
+
+/** Makes the poll in this browser, so it has the host controls. */
+async function openAsHost(prepare = () => {}) {
+  const { code, hostToken } = await createPoll(url);
+  const page = await (await browser.newContext(BIG_SCREEN)).newPage();
+  page.setDefaultTimeout(5000);
+  await page.addInitScript(([key, token]) => localStorage.setItem(key, token), [`live-poll:host:${code}`, hostToken]);
+  await prepare(page);
+  await page.goto(`${url}/p/${code}/live`);
+  return { page, code };
+}
+
+test('only the host sees the controls, and they work', async () => {
+  const { page: host, code } = await openAsHost();
+  const guest = await open(`/p/${code}/live`, BIG_SCREEN);
+  const phone = await open(`/p/${code}`);
+  await answer(phone, 'A').click();
+  await host.getByText('1 vote, A is ahead').waitFor();
+  assert.equal(await guest.isVisible('#host'), false);
+
+  await host.click('text=Close voting');
+  await phone.getByText('Voting is closed.').waitFor();
+  await host.click('text=Reopen voting');
+  await host.click('#reset');
+  await host.click('dialog >> text=Keep votes');
+  await host.getByText('1 vote, A is ahead').waitFor();
+  await host.click('#reset');
+  await host.click('dialog >> .danger');
+  await phone.getByText('Tap an answer to vote').waitFor();
+});

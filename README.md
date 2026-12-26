@@ -45,7 +45,21 @@ a difficult place:
 | Colour **and** letter match the big screen | The host can close, reopen and clear the poll |
 | Loses the signal? It catches up by itself | Results as a table or a CSV file, light or dark |
 
-## 🚀 Try it
+## 🧩 How it works
+
+![Block diagram: phones and the big screen, the server with its three parts, SQLite, and the six steps of one vote](docs/diagrams/how-it-works.svg)
+
+| Part | Job |
+|---|---|
+| Phones and big screen | draw the totals they get, and never count |
+| Door | is the poll open, does the answer exist, is it not too fast? |
+| One row per voter | a vote that arrives twice replaces itself |
+| Announcer | sends **all** totals to every screen, at most ten times a second |
+| SQLite | keeps polls and votes, also after a crash |
+
+Messages, tables and the life of a poll: [architecture](docs/ARCHITECTURE.md)
+
+## 🚀 Start it
 
 You need [Node.js](https://nodejs.org) 22.13 or newer.
 
@@ -56,32 +70,30 @@ npm install
 npm start
 ```
 
-Open http://localhost:3000, make a poll and scan the QR code with a phone on the same Wi-Fi.
+Open <http://localhost:3000>, make a poll, and scan the QR code with a phone in the same Wi-Fi.
 
-If the phone can't open the page, your firewall may be blocking port 3000, or the Wi-Fi may keep devices apart, as many guest networks do.
+| I want to | Command |
+|---|---|
+| see it without a room full of people | `npm run demo` (60 simulated voters) |
+| use another port | `npm start -- 3001` |
+| save the votes while it runs | `npm run backup` |
+| run it in a container | `docker build -t live-poll .` and `docker run -p 3000:3000 -v polls:/data live-poll` |
 
-## 🧠 How it works
+The phone cannot open the page? [Troubleshooting tree](docs/TROUBLESHOOTING.md). In a container the app only
+knows the network inside, so open it by the address of your computer, not by `localhost`.
 
-The hard part of a live poll is not the chart. It is making sure that every screen in the room shows the same numbers.
+<details>
+<summary>⚙️ Settings and putting it online</summary>
 
-```mermaid
-sequenceDiagram
-    participant Phone
-    participant Server
-    participant DB as SQLite
-    participant Screens as Every open screen
-    Phone->>Server: vote 2
-    Server->>DB: save this voter's choice
-    Server-->>Phone: confirmed
-    Server->>DB: count votes per answer
-    Server->>Screens: new totals (at most 10 times a second)
-```
+| Variable | Default | What it does |
+|---|---|---|
+| `PORT` | `3000` | port to listen on |
+| `DB_PATH` | `data/polls.db` | where polls and votes are stored |
+| `TRUST_PROXY` | `0` | number of proxies in front of the app. Most hosting services need `1`, so that the QR code shows the public address |
 
-**The server is the only one that counts.** If each page added up the votes it heard about, one missed message would leave that screen wrong for good. Here the pages only draw the totals they are given, and each update carries all of them, so a missed one is fixed by the next.
+Online it needs a host that supports WebSockets and keeps files on disk. Polls are deleted after 30 days.
 
-**A vote is a row, not a +1.** The database allows one row per voter per poll. If a phone loses signal and sends its vote again, the row is overwritten and the total stays right.
-
-**Updates are grouped.** Sending new totals to everyone after every vote means 1,000 voters cause 1,000,000 messages. The server sends the first update at once, then at most one every 100 ms, and always sends the last one.
+</details>
 
 ## 📊 Can it handle a full room?
 

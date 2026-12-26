@@ -45,3 +45,19 @@ jobs:
       - run: npm ci
       - run: npm run drill
       - run: npm run loadtest -- 1000
+
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t live-poll .
+      - run: docker run -d --name live-poll -p 3000:3000 live-poll
+      - run: curl --fail --retry 10 --retry-delay 1 --retry-all-errors http://localhost:3000/healthz
+      - run: test "$(docker exec live-poll id -u)" != 0
+      - name: A poll survives a restart of the container
+        run: |
+          code=$(curl -s http://localhost:3000/api/polls -H 'Content-Type: application/json' -d '{"question":"q","options":["a","b"]}' | jq -r .code)
+          docker restart live-poll
+          curl --fail --retry 10 --retry-delay 1 --retry-all-errors "http://localhost:3000/api/polls/$code"
+      - if: failure()
+        run: docker logs live-poll

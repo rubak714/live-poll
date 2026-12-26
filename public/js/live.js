@@ -1,6 +1,6 @@
 import { hostKey, post } from './api.js';
 import { connect, pollCode } from './connection.js';
-import { createResultsChart, headline, plural, share } from './results.js';
+import { createResultsChart, headline, share } from './results.js';
 
 const $ = (id) => document.getElementById(id);
 const chart = createResultsChart($('chart'), { large: true });
@@ -12,7 +12,10 @@ connect({
     $('question').textContent = state.question;
     document.title = `${state.question} · Live Poll`;
     $('headline').textContent = headline(state);
-    $('screens').textContent = `${plural(state.screens, 'screen')} connected`;
+    $('votes').textContent = state.total.toLocaleString();
+    $('screens').textContent = state.screens.toLocaleString();
+    $('voting').textContent = open ? 'Open' : 'Closed';
+    $('voting').dataset.open = open;
     $('toggle').textContent = open ? 'Close voting' : 'Reopen voting';
     chart.draw(state);
     $('table').replaceChildren(

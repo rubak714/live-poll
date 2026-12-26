@@ -15,6 +15,11 @@
       <p class="status" id="connection" role="status" hidden></p>
       <h1 id="question">Loading poll…</h1>
       <p id="headline" class="headline"></p>
+      <dl class="tiles">
+        <div><dt>Votes</dt><dd id="votes">0</dd></div>
+        <div><dt>Screens connected</dt><dd id="screens">0</dd></div>
+        <div><dt>Voting</dt><dd id="voting">…</dd></div>
+      </dl>
       <div class="chart"><canvas id="chart" role="img"></canvas></div>
       <details>
         <summary>Show as a table</summary>
@@ -31,7 +36,6 @@
       <p class="code" id="code"></p>
       <a id="share-url" class="link url"></a>
       <button type="button" class="button secondary" id="copy">Copy link</button>
-      <p class="screens" id="screens"></p>
       <div id="host" class="host" hidden>
         <button type="button" class="button" id="toggle">Close voting</button>
         <button type="button" class="link" id="reset">Clear all votes</button>

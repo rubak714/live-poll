@@ -8,9 +8,9 @@
 [Who did what](#-how-this-was-built-honestly) ·
 [Limits](#-what-it-cannot-do)
 
-![The big screen: a question, a bar for each answer, and a QR code to join](docs/big-screen.png)
+![The big screen: a question, a bar for each answer, and a QR code to join](docs/screenshots/big-screen.png)
 
-<img src="docs/phone.png" alt="The voting page on a phone, with the chosen answer highlighted and the results below" width="300">
+<img src="docs/screenshots/phone-after.png" alt="The voting page on a phone, with the chosen answer highlighted and the results below" width="300">
 
 ## 👋 Hi, I am Rubaiya
 

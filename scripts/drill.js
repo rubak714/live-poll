@@ -5,6 +5,11 @@ import { createPoll, openScreens, sleep, startServer, until } from './lib/room.j
 const VOTERS = 200;
 const pick = () => Math.floor(Math.random() * 4);
 const tally = (choices) => choices.reduce((counts, c) => (counts[c]++, counts), [0, 0, 0, 0]);
+/** Only votes the server confirmed may be in the totals, and all of them must be. */
+const confirmed = (choices, replies) => ({
+  expected: tally(choices.filter((_, i) => replies[i].ok)),
+  refused: replies.filter((r) => !r.ok).length,
+});
 const total = (counts) => counts.reduce((a, b) => a + b, 0);
 const same = (a, b) => String(a) === String(b);
 
@@ -36,7 +41,7 @@ const drills = {
     await sleep(1500);
     await server.start();
     const replies = await Promise.all(votes);
-    return { expected: tally(choices.filter((_, i) => replies[i].ok)), refused: replies.filter((r) => !r.ok).length };
+    return confirmed(choices, replies);
   },
 
   'Every phone loses its signal right after tapping': async (server, poll, screens) => {
@@ -47,7 +52,7 @@ const drills = {
       return reply;
     });
     const replies = await Promise.all(votes);
-    return { expected: tally(choices.filter((_, i) => replies[i].ok)), refused: replies.filter((r) => !r.ok).length };
+    return confirmed(choices, replies);
   },
 
   'Everyone changes their mind five times': async (server, poll, screens) => {
@@ -70,7 +75,7 @@ const drills = {
     await sleep(100);
     await host(server.url, poll, 'close');
     const replies = await Promise.all(votes);
-    return { expected: tally(choices.filter((_, i) => replies[i].ok)), refused: replies.filter((r) => !r.ok).length };
+    return confirmed(choices, replies);
   },
 };
 

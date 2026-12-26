@@ -166,10 +166,11 @@ export function createApp({
   api.get('/qr.svg', async (req, res) => {
     res.type('svg').send(await QRCode.toString(shareUrl(req), { type: 'svg', margin: 2 }));
   });
+  // The first character tells Excel that this is UTF-8, so umlauts stay umlauts.
   api.get('/results.csv', (req, res) => {
     const { options, counts, total } = store.getState(req.code);
     const rows = options.map((o, i) => [csvCell(o), counts[i], total ? ((counts[i] / total) * 100).toFixed(1) : '0.0']);
-    res.attachment(`poll-${req.code}.csv`).send(['answer,votes,percent', ...rows.map((r) => r.join(','))].join('\n') + '\n');
+    res.attachment(`poll-${req.code}.csv`).send(['\uFEFFanswer,votes,percent', ...rows.map((r) => r.join(','))].join('\n') + '\n');
   });
 
   const hostActions = {

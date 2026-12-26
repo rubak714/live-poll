@@ -276,6 +276,6 @@ test('CSV export has shares and disarms spreadsheet formulas', async () => {
   const { url } = await start();
   const { code } = await createPoll(url, { question: 'q', options: ['=1+1', 'Say "hi", ok'] });
   await (await joinPoll(url, code)).vote(1);
-  const csv = await fetch(`${url}/api/polls/${code}/results.csv`).then((r) => r.text());
-  assert.equal(csv, 'answer,votes,percent\n"\'=1+1",0,0.0\n"Say ""hi"", ok",1,100.0\n');
+  const csv = await fetch(`${url}/api/polls/${code}/results.csv`).then(async (r) => Buffer.from(await r.arrayBuffer()).toString());
+  assert.equal(csv, '\uFEFFanswer,votes,percent\n"\'=1+1",0,0.0\n"Say ""hi"", ok",1,100.0\n');
 });

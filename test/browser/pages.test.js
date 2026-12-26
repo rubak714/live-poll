@@ -46,3 +46,21 @@ test('make a poll, vote on a phone, see it on the big screen', async () => {
   await phone.getByText('Your vote is in').waitFor();
   await host.getByText('1 vote, Coffee is ahead').waitFor();
 });
+
+test('the phone hides the results until it has voted', async () => {
+  const { code } = await createPoll(url);
+  const phone = await open(`/p/${code}`);
+  await answer(phone, 'A').waitFor();
+  assert.equal(await phone.isVisible('#results'), false);
+  await answer(phone, 'A').click();
+  await phone.locator('#results').waitFor();
+});
+
+test('a reload keeps the vote', async () => {
+  const { code } = await createPoll(url);
+  const phone = await open(`/p/${code}`);
+  await answer(phone, 'B').click();
+  await phone.getByText('Your vote is in').waitFor();
+  await phone.reload();
+  await phone.locator('.choice[aria-pressed="true"]', { hasText: 'B' }).waitFor();
+});

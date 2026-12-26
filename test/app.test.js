@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
 import { afterEach, test } from 'node:test';
 import { io as connectSocket } from 'socket.io-client';
 import { createApp } from '../src/app.js';
@@ -180,6 +181,25 @@ test('only the host can close, reopen and clear', async () => {
   await host(url, code, 'reset', hostToken);
   await until(() => a.latest.total === 0 && a.choice === null, 'votes cleared everywhere');
   assert.equal((await host(url, code, 'constructor', hostToken)).status, 404);
+});
+
+test('a locked database delays a vote but does not stop the server', async (t) => {
+  t.mock.method(console, 'error', () => {});
+  const dir = mkdtempSync(join(tmpdir(), 'live-poll-'));
+  cleanups.push(() => rmSync(dir, { recursive: true }));
+  const dbPath = join(dir, 'polls.db');
+  const { url } = await start({ dbPath });
+  const { code } = await createPoll(url);
+  const a = await joinPoll(url, code);
+
+  const other = new DatabaseSync(dbPath);
+  other.exec('BEGIN IMMEDIATE');
+  await assert.rejects(a.vote(1), /timed out/); // no answer, so the page tries again
+  other.exec('ROLLBACK');
+  other.close();
+
+  assert.equal((await a.vote(1)).ok, true);
+  await until(() => a.latest.total === 1, 'the vote is counted once');
 });
 
 test('polls and votes survive a restart', async () => {

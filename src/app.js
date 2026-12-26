@@ -84,7 +84,15 @@ export function createApp({
       let refusal = null;
       if (!voterId) refusal = 'no_cookie';
       else if (!voteChanges.allow(ownTabs)) refusal = 'too_fast';
-      else refusal = store.vote(code, voterId, choice);
+      else {
+        try {
+          refusal = store.vote(code, voterId, choice);
+        } catch (err) {
+          // No answer on purpose: the page sends an unconfirmed vote again.
+          console.error('A vote could not be saved:', err.message);
+          return;
+        }
+      }
 
       if (refusal) return ack({ ok: false, message: REFUSALS[refusal] });
       ack({ ok: true, choice });

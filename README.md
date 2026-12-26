@@ -20,11 +20,20 @@ and watch the chart move while people vote on their phones. Then crash the serve
 > **All voters in the pictures and results are simulated.** An AI assistant wrote the code, and I say
 > [exactly which parts are mine](docs/AI_ASSISTANCE.md).
 
-## 👋 Hi, I am Rubaiya
+## 🧭 The problem
 
-I am a Master's graduate in IT, based in Germany, and I am into machine learning and IT infrastructure. Live Poll is one of seven weekend projects I picked from a coding guide. The guide asks for one question with four buttons. I wanted something more advanced, so this version lets anyone make their own poll and share it with a QR code.
+I picked this from a guide with weekend projects. The guide asks for one question with four buttons, and I
+wanted a more advanced version. The chart is the easy part. The hard part is that a room full of phones is
+a difficult place:
 
-> **To be clear from the start:** Claude, an AI assistant, wrote the code, the tests and the first version of this page. [Who did what](docs/AI_ASSISTANCE.md) has the details.
+- A phone **loses its connection** exactly when somebody taps.
+- The phone does not know whether the vote arrived, so it **sends it again**.
+- Somebody **joins late** and needs all the numbers at once.
+- A page that misses one message shows a **wrong number that looks right**.
+
+**Goals:** every screen shows the same totals, no confirmed vote is lost, and no vote counts twice.
+
+**Not a goal:** real elections. There is no login, so nobody can prove who voted.
 
 ## ✨ What it does
 

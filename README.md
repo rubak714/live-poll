@@ -1,7 +1,6 @@
 # 🗳️ Live Poll
 
-**Does every screen in the room show the same number?** Ask a question, put the QR code on the big screen,
-and watch the chart move while people vote on their phones. Then crash the server and see what is lost.
+**Live Poll lets a whole room vote by phone, and every screen shows the same result at the same moment.**
 
 [![CI](https://github.com/rubak714/live-poll/actions/workflows/ci.yml/badge.svg)](https://github.com/rubak714/live-poll/actions/workflows/ci.yml)
 ![Node.js 22 and 24](docs/badges/node.svg)
@@ -19,31 +18,26 @@ and watch the chart move while people vote on their phones. Then crash the serve
 > **All voters in the pictures and results are simulated.** An AI assistant wrote the code, and I say
 > [exactly which parts are mine](docs/AI_ASSISTANCE.md).
 
-⏱️ **In a hurry?** Look at the [drill](#-what-if-something-breaks), one
-[defect report](docs/defects/01-one-lock-stops-the-server.md) and the [experiments](#-experiments).
+## 🌍 The real problem, and who it helps
 
-| 🔎 Understand | 🛠️ Use | ✅ Check |
-|---|---|---|
-| [The problem](#-the-problem) | [Start it](#-start-it) | [What if something breaks](#-what-if-something-breaks) |
-| [How it works](#-how-it-works) | [What you can do](#-what-you-can-do) | [Results](#-results) |
-| [Decisions](#-decisions-and-their-price) | [Troubleshooting](docs/TROUBLESHOOTING.md) | [Tests](#-tests) |
-| [Engineering Footprints](#-rubaiyas-engineering-footprints) | [Security](#-security) | [What went wrong](#-what-went-wrong-on-the-way) |
-| [Who made this](#-who-made-this) | [Changelog](CHANGELOG.md) | [Limits](#-limits-and-next-steps) |
+You ask a group: "What do you think?" Three people answer, and the rest stay quiet. Raising hands does not help
+much, because everybody looks at what the others do. And somebody has to count.
 
-## 🧭 The problem
+These people know the problem, and this is how the project could help them:
 
-I picked this from a guide with weekend projects. The guide asks for one question with four buttons, and I
-wanted a more advanced version. The chart is the easy part. The hard part is that a room full of phones is
-a difficult place:
+<table>
+<tr><th width="280" align="left">Who</th><th width="560" align="left">What gets easier</th></tr>
+<tr><td>Teachers and trainers</td><td>They see at once whether the whole class has understood, and not only the first row.</td></tr>
+<tr><td>Team leads</td><td>Quiet people get the same vote as loud people. The result stays hidden on a phone until its owner has voted.</td></tr>
+<tr><td>Event hosts</td><td>People scan a code and vote. There is no app to install and no account to create.</td></tr>
+<tr><td>Companies that are careful with data</td><td>The votes stay in one file on their own computer. No names are stored.</td></tr>
+</table>
 
-- A phone **loses its connection** exactly when somebody taps.
-- The phone does not know whether the vote arrived, so it **sends it again**.
-- Somebody **joins late** and needs all the numbers at once.
-- A page that misses one message shows a **wrong number that looks right**.
+**The business value:** a group decides faster, and everybody is heard. Known products such as Slido and Mentimeter
+already do this well. My version is free, small, and runs on your own computer. I have not measured the value in a
+real company. A fair first test is one team meeting: count how many people vote, and compare it with raised hands.
 
-**Goals:** every screen shows the same totals, no confirmed vote is lost, and no vote counts twice.
-
-**Not a goal:** real elections. There is no login, so nobody can prove who voted.
+**It is not for elections.** There is no login, so a person with two browsers can vote twice.
 
 ## ✨ What you can do
 

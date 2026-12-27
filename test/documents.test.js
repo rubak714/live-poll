@@ -27,3 +27,14 @@ test('every link and picture in the documents leads somewhere', () => {
   }
   assert.deepEqual(broken, []);
 });
+
+test('all tables in the README have the same width', () => {
+  const readme = readFileSync(join(project, 'README.md'), 'utf8');
+  const heads = readme.match(/<tr><th.*<\/tr>/g);
+  assert.equal(heads.length, readme.match(/<table>/g).length);
+  for (const head of heads) {
+    const widths = [...head.matchAll(/width="(\d+)"/g)].map(([, width]) => Number(width));
+    assert.equal(widths.reduce((a, b) => a + b), 840, head);
+  }
+  assert.doesNotMatch(readme, /^\|/m, 'Markdown tables choose their own width');
+});

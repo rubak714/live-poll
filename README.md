@@ -197,30 +197,30 @@ saved. Read the [security notes](SECURITY.md) first.
 
 </details>
 
-## 🔒 Security
+## 🌱 What I learned, and my proof
 
-Text from a poll is never run as code, only the host can close or clear a poll, and there are limits for
-floods of votes and polls. No passwords or keys are in the repository. What it does **not** protect against:
-[security notes](SECURITY.md)
+This part has to come from me. It stays open until I have really done it:
 
-## 🚧 Limits and next steps
+<table>
+<tr><th width="280" align="left">My part</th><th width="560" align="left">Status</th></tr>
+<tr><td>Start it and vote with my own phone</td><td>open</td></tr>
+<tr><td>Break it and load it on my own computer</td><td>open</td></tr>
+<tr><td>Use it with real people</td><td>open</td></tr>
+<tr><td>Change something in the code myself</td><td>open</td></tr>
+<tr><td>Explain in my own words what I learned</td><td>open</td></tr>
+</table>
 
-The most important limits: somebody who clears the cookies can vote again, everything runs in one server
-process, and no real room has tried it yet. The [full list](docs/LIMITATIONS.md) also says what would help.
+The steps are ready in my [learning journal](docs/LEARNING_JOURNAL.md). Only I may fill it in.
 
-<details>
-<summary>📁 Folders in this repository</summary>
+## 🚧 What is left
 
-```
-src/            the server: votes, totals, share address, backup
-public/         the three pages, without a framework
-test/           tests for the server, the documents and the real pages
-scripts/        load test, drill, demo, screenshots
-experiments/    questions that were tested, with their results
-docs/           architecture, decisions, defects, limits, pictures
-```
+- **My parts** in the table above. They come first.
+- **A real room:** no real group has used it yet, only simulated voters.
+- **One vote for each person:** today it is one vote for each browser.
+- **The host's browser:** only the browser that made the poll can close it.
+- **Very large events:** everything runs in one server program. More than 2,000 people were not tested.
 
-</details>
+What would help with each one: [known limits](docs/LIMITATIONS.md). What is new: [changelog](CHANGELOG.md)
 
 <details>
 <summary>📖 Sources</summary>
@@ -229,18 +229,18 @@ docs/           architecture, decisions, defects, limits, pictures
 - [Chart.js](https://www.chartjs.org/docs/latest/) and [Express](https://expressjs.com/)
 - [SQLite in Node.js](https://nodejs.org/api/sqlite.html) and [write-ahead logging](https://www.sqlite.org/wal.html)
 - [axe-core](https://github.com/dequelabs/axe-core), the accessibility checker
-- [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills), the coding guidelines in [CLAUDE.md](CLAUDE.md)
+- [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills), the coding rules in [CLAUDE.md](CLAUDE.md), MIT licensed
 
 </details>
 
-[MIT License](LICENSE)
+## 🙋 Who did what
 
-## 🙋 Who made this
+I am Rubaiya, a Master's graduate in IT, based in Germany, with a passion for machine learning. I own this repository.
 
-I am Rubaiya, a Master's graduate in IT, based in Germany, and I like machine learning and IT
-infrastructure. I chose the project and the coding guidelines, asked for more than the basic version, and
-asked for this open record. **Claude, an AI assistant, designed and wrote the code, the tests and the first
-version of the documents.** It also ran the tests and took the pictures.
+<table>
+<tr><th width="280" align="left">Who</th><th width="560" align="left">What</th></tr>
+<tr><td>Rubaiya</td><td>Chose the project and the coding rules. Asked for more than the basic version, for proof, and for this open record. Does the open parts above.</td></tr>
+<tr><td>Claude, an AI assistant</td><td>Designed and wrote the code, the tests and the first version of the documents. Ran the tests and took the pictures.</td></tr>
+</table>
 
-What I have reviewed so far is in [AI assistance](docs/AI_ASSISTANCE.md). My own runs, with my own pictures,
-belong in my [learning journal](docs/LEARNING_JOURNAL.md), and only I may fill it in.
+Thank you, Claude. The full list, with what I have reviewed so far: [AI assistance](docs/AI_ASSISTANCE.md)

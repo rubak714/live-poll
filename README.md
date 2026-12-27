@@ -4,15 +4,14 @@
 and watch the chart move while people vote on their phones. Then crash the server and see what is lost.
 
 [![CI](https://github.com/rubak714/live-poll/actions/workflows/ci.yml/badge.svg)](https://github.com/rubak714/live-poll/actions/workflows/ci.yml)
-![Node.js 22 and 24](https://img.shields.io/badge/node.js-22%20%7C%2024-5FA04E?logo=nodedotjs&logoColor=white)
-![Socket.IO](https://img.shields.io/badge/socket.io-4-010101?logo=socketdotio&logoColor=white)
-![Express 5](https://img.shields.io/badge/express-5-6D28D9?logo=express&logoColor=white)
-![SQLite](https://img.shields.io/badge/sqlite-built%20in-0369A1?logo=sqlite&logoColor=white)
-![Chart.js](https://img.shields.io/badge/chart.js-4-BE185D?logo=chartdotjs&logoColor=white)
-![Docker](https://img.shields.io/badge/docker-ready-2496ED?logo=docker&logoColor=white)
-![37 tests pass](https://img.shields.io/badge/tests-37%20passing-0aac23)
-![Simulated voters](https://img.shields.io/badge/voters-simulated-D97706)
-[![License: MIT](https://img.shields.io/badge/license-MIT-0F766E)](LICENSE)
+![Node.js 22 and 24](docs/badges/node.svg)
+![Live updates: Socket.IO](docs/badges/socketio.svg)
+![Data: SQLite](docs/badges/sqlite.svg)
+![Chart: Chart.js](docs/badges/chartjs.svg)
+![Tested in Chrome, Firefox and WebKit](docs/badges/playwright.svg)
+![Docker: ready](docs/badges/docker.svg)
+![Voters: simulated](docs/badges/voters.svg)
+[![License: MIT](docs/badges/license.svg)](LICENSE)
 
 ![The big screen: a question, tiles with votes and screens, a coloured bar for each answer, and a QR code](docs/screenshots/big-screen.png)
 

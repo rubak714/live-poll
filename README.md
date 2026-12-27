@@ -111,14 +111,15 @@ Online it needs a host that supports WebSockets and keeps files on disk. Polls a
 confirmed vote with the totals on every screen.
 
 <!-- drill:start -->
-| What happens | Votes confirmed | Votes counted | Refused | Screens that agree | Until all is calm |
-| --- | --- | --- | --- | --- | --- |
-| The server crashes while everyone is voting | 200 | **200** | 0 | 200 of 200 | 4.7 s |
-| The server is restarted for an update | 200 | **200** | 0 | 200 of 200 | 1.8 s |
-| Every phone loses its signal right after tapping | 200 | **200** | 0 | 200 of 200 | 1.5 s |
-| The database is locked for one second | 200 | **200** | 0 | 200 of 200 | 4.0 s |
-| Everyone changes their mind five times | 200 | **200** | 0 | 200 of 200 | 0.2 s |
-| The host closes voting in the middle of the rush | 109 | **109** | 91 | 200 of 200 | 0.2 s |
+<table>
+<tr><th width="400" align="left">What I break</th><th width="220" align="left">Votes counted</th><th width="220" align="left">All screens agree after</th></tr>
+<tr><td>The server crashes while everyone is voting</td><td><b>200 of 200</b></td><td>4.7 s</td></tr>
+<tr><td>The server is restarted for an update</td><td><b>200 of 200</b></td><td>1.8 s</td></tr>
+<tr><td>Every phone loses its signal right after tapping</td><td><b>200 of 200</b></td><td>1.5 s</td></tr>
+<tr><td>The database is locked for one second</td><td><b>200 of 200</b></td><td>4.0 s</td></tr>
+<tr><td>Everyone changes their mind five times</td><td><b>200 of 200</b></td><td>0.2 s</td></tr>
+<tr><td>The host closes voting in the middle of the rush</td><td><b>100 of 100</b></td><td>0.2 s</td></tr>
+</table>
 <!-- drill:end -->
 
 "Refused" is correct here: those votes came after the host had closed the poll, and the phones said so.
@@ -128,11 +129,12 @@ confirmed vote with the totals on every screen.
 `npm run loadtest` lets everybody vote at the same moment.
 
 <!-- loadtest:start -->
-| Voters at once | Vote confirmed (typical) | Slowest 5 % | All screens up to date | Screens with exact totals | Messages sent |
-| --- | --- | --- | --- | --- | --- |
-| 500 | 24 ms | over 34 ms | 110 ms | **500 of 500** | 1,000 instead of 250,000 |
-| 1,000 | 33 ms | over 59 ms | 113 ms | **1,000 of 1,000** | 2,000 instead of 1,000,000 |
-| 2,000 | 65 ms | over 117 ms | 148 ms | **2,000 of 2,000** | 4,000 instead of 4,000,000 |
+<table>
+<tr><th width="400" align="left">People who vote at the same moment</th><th width="220" align="left">Screens with the right total</th><th width="220" align="left">All screens ready after</th></tr>
+<tr><td>500</td><td><b>500 of 500</b></td><td>109 ms</td></tr>
+<tr><td>1,000</td><td><b>1,000 of 1,000</b></td><td>111 ms</td></tr>
+<tr><td>2,000</td><td><b>2,000 of 2,000</b></td><td>141 ms</td></tr>
+</table>
 <!-- loadtest:end -->
 
 The scripts write both tables, nobody types them. **The small print:** Claude ran them, with the server and

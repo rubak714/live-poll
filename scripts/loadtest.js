@@ -1,6 +1,6 @@
 // Everyone votes at the same moment, then we check that every screen agrees.
 // Usage: npm run loadtest -- [voters...]   without numbers: 500, 1000 and 2000, written to the README
-import { table, writeBlock } from './lib/report.js';
+import { table, wideTable, writeBlock } from './lib/report.js';
 import { createPoll, openScreens, sleep, startServer, until } from './lib/room.js';
 
 const sizes = process.argv.slice(2).map(Number);
@@ -53,5 +53,15 @@ const text = table(
   ]),
 );
 console.log(text);
-if (!sizes.length) writeBlock('README.md', 'loadtest', text);
+if (!sizes.length) {
+  writeBlock('docs/TEST_RESULTS.md', 'loadtest', text);
+  writeBlock(
+    'README.md',
+    'loadtest',
+    wideTable(
+      [['People who vote at the same moment', 400], ['Screens with the right total', 220], ['All screens ready after', 220]],
+      results.map((r) => [n(r.voters), `<b>${n(r.agree)} of ${n(r.voters)}</b>`, `${r.settled} ms`]),
+    ),
+  );
+}
 process.exit(results.every((r) => r.agree === r.voters) ? 0 : 1);

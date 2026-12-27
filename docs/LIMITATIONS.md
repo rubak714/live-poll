@@ -4,7 +4,7 @@
 
 - All voters are simulated. Nobody has filled a real room yet.
 - The server and the voters shared one computer, so there was no slow Wi-Fi between them.
-- The pages were opened in Chrome only. Safari and Firefox were not tried.
+- The pages were tested in Chrome, Firefox and WebKit, the engine of Safari, but not on a real iPhone.
 - The same person, an AI assistant, wrote the app and its tests. A wrong idea could be in both.
 
 ## What the app cannot do

@@ -1,6 +1,6 @@
 {
   "name": "live-poll",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Real-time polls: people vote on their phones and the chart moves on every open screen.",
   "private": true,
   "license": "MIT",

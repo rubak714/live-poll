@@ -14,3 +14,12 @@ export function writeBlock(file, name, text) {
 
 export const table = (head, rows) =>
   [head, head.map(() => '---'), ...rows].map((cells) => `| ${cells.join(' | ')} |`).join('\n');
+
+/** A table for the README. Fixed widths, 840 in total, so that all tables there look alike. */
+export const wideTable = (columns, rows) =>
+  [
+    '<table>',
+    `<tr>${columns.map(([name, width]) => `<th width="${width}" align="left">${name}</th>`).join('')}</tr>`,
+    ...rows.map((cells) => `<tr>${cells.map((cell) => `<td>${cell}</td>`).join('')}</tr>`),
+    '</table>',
+  ].join('\n');

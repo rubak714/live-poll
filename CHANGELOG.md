@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0, 27 December 2026
+
+- Added: the browser tests also run in Firefox and in WebKit, the engine of Safari.
+- Changed: the README has the same order and the same table widths as my other projects.
+- Changed: the badges are files in this repository.
+
 ## 1.1.0, 26 December 2026
 
 - Fixed: a locked database stopped the server for everyone.

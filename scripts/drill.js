@@ -1,7 +1,7 @@
 // Breaks the poll on purpose and checks that no vote is lost or counted twice.
 // Usage: npm run drill
 import { DatabaseSync } from 'node:sqlite';
-import { table, writeBlock } from './lib/report.js';
+import { table, wideTable, writeBlock } from './lib/report.js';
 import { createPoll, openScreens, sleep, startServer, until } from './lib/room.js';
 
 const VOTERS = 200;
@@ -106,6 +106,7 @@ const drills = {
 
 let failed = 0;
 const rows = [];
+const results = [];
 const server = await startServer();
 for (const [name, run] of Object.entries(drills)) {
   const poll = await createPoll(server.url);
@@ -118,13 +119,22 @@ for (const [name, run] of Object.entries(drills)) {
   if (!ok) failed++;
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}`);
   console.log(`     confirmed ${result.expected}, counted ${result.counted}, refused ${refused}, screens that agree ${result.agree} of ${result.screens}, ${seconds} s`);
+  results.push({ name, seconds, ...result });
   rows.push([name, result.expected, `**${result.counted}**`, refused, `${result.agree} of ${result.screens}`, `${seconds} s`]);
   screens.forEach((s) => s.socket.disconnect());
 }
 await server.stop();
 writeBlock(
-  'README.md',
+  'docs/TEST_RESULTS.md',
   'drill',
   table(['What happens', 'Votes confirmed', 'Votes counted', 'Refused', 'Screens that agree', 'Until all is calm'], rows),
+);
+writeBlock(
+  'README.md',
+  'drill',
+  wideTable(
+    [['What I break', 400], ['Votes counted', 220], ['All screens agree after', 220]],
+    results.map((r) => [r.name, `<b>${r.counted} of ${r.expected}</b>`, `${r.seconds} s`]),
+  ),
 );
 process.exit(failed ? 1 : 0);

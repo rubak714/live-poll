@@ -39,6 +39,24 @@ real company. A fair first test is one team meeting: count how many people vote,
 
 **It is not for elections.** There is no login, so a person with two browsers can vote twice.
 
+## 🧒 How I would explain it to a 10-year-old
+
+Your class wants to choose a game. The teacher asks: "Football or tag?" Everybody shouts. Nobody can count that.
+
+So every child gets a card. You write your choice on it and put it in **one box**. The teacher opens the box, counts
+the cards, and writes the number on the board. Everybody sees the same number.
+
+My program is the box and the board. Your phone is the card.
+
+**What if you change your mind?** You get your old card back and put in a new one. So you always have one card in the
+box, never two.
+
+**What if you are not sure that your card is in the box?** You just put it in again. The box throws away the old one.
+So nothing is counted twice.
+
+**Why does only the teacher count?** If every child counts alone, one child looks out of the window and misses a card.
+Then that child has a wrong number and does not know it. When one person counts, everybody has the same number.
+
 ## ✨ What you can do
 
 | On the phone | On the big screen |

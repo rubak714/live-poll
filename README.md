@@ -33,7 +33,7 @@ These people know the problem, and this is how the project could help them:
 <tr><td>Companies that are careful with data</td><td>The votes stay in one file on their own computer. No names are stored.</td></tr>
 </table>
 
-**The business value:** a group decides faster, and everybody is heard. Known products such as Slido and Mentimeter
+**The business value:** a group could decide faster, and quiet people are heard too. Known products such as Slido and Mentimeter
 already do this well. My version is free, small, and runs on your own computer. I have not measured the value in a
 real company. A fair first test is one team meeting: count how many people vote, and compare it with raised hands.
 

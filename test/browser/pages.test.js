@@ -1,8 +1,9 @@
-// The real pages in a real Chrome. Run with: npm run test:browser
+// The real pages in a real browser. Run with: npm run test:browser
+// BROWSER=firefox or BROWSER=webkit (Safari's engine) chooses another one.
 import assert from 'node:assert/strict';
 import { after, afterEach, before, test } from 'node:test';
 import axe from 'axe-core';
-import { BIG_SCREEN, openChrome, PHONE } from '../../scripts/lib/browser.js';
+import { BIG_SCREEN, openBrowser, PHONE } from '../../scripts/lib/browser.js';
 import { createPoll } from '../../scripts/lib/room.js';
 import { createApp } from '../../src/app.js';
 import { openStore } from '../../src/store.js';
@@ -16,7 +17,7 @@ before(async () => {
   app = createApp({ store, createLimit: { max: 1000, windowMs: 60_000 } });
   await new Promise((resolve) => app.server.listen(0, '127.0.0.1', resolve));
   url = `http://127.0.0.1:${app.server.address().port}`;
-  browser = await openChrome();
+  browser = await openBrowser(process.env.BROWSER);
 });
 afterEach(() => Promise.all(browser.contexts().map((context) => context.close())));
 after(async () => {

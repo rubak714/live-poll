@@ -57,29 +57,35 @@ So nothing is counted twice.
 **Why does only the teacher count?** If every child counts alone, one child looks out of the window and misses a card.
 Then that child has a wrong number and does not know it. When one person counts, everybody has the same number.
 
-## ✨ What you can do
+## 🎨 What it does
 
-| On the phone | On the big screen |
-|---|---|
-| <img src="docs/screenshots/phone-after.png" alt="A phone with four coloured answers, one chosen, and the results below" width="300"> | <img src="docs/screenshots/big-screen-dark.png" alt="The big screen in dark mode" width="520"><br><br><img src="docs/screenshots/home.png" alt="The start page with a form for a new poll" width="520"> |
-| Tap to vote, tap again to change it | Anyone can make a poll with 2 to 8 answers |
-| Results stay hidden until you vote, so the crowd does not sway you | Every poll has its own code and QR code |
-| Colour **and** letter match the big screen | The host can close, reopen and clear the poll |
-| Loses the signal? It catches up by itself | Results as a table or a CSV file, light or dark |
+One person makes a poll. Everybody else scans the code and taps an answer:
+
+<table>
+<tr><th width="280" align="left">On the phone</th><th width="560" align="left">On the big screen</th></tr>
+<tr><td><img src="docs/screenshots/phone-after.png" alt="A phone with four coloured answers, one chosen, and the results below" width="270"><br><b>Vote.</b> Tap an answer. Tap another one to change it.</td><td><img src="docs/screenshots/big-screen-dark.png" alt="The big screen in dark mode" width="550"><br><b>Watch.</b> The bars move while the votes come in.<br><br><img src="docs/screenshots/home.png" alt="The start page with a form for a new poll" width="550"><br><b>Ask.</b> Write a question and 2 to 8 answers.</td></tr>
+</table>
+
+The person who made the poll can also close it, open it again, clear the votes, and save the result as a file for
+Excel. Every answer has a colour **and** a letter, for people who do not see colours well.
 
 ## 🧩 How it works
 
 ![Block diagram: phones and the big screen, the server with its three parts, SQLite, and the six steps of one vote](docs/diagrams/how-it-works.svg)
 
-| Part | Job |
-|---|---|
-| Phones and big screen | draw the totals they get, and never count |
-| Door | is the poll open, does the answer exist, is it not too fast? |
-| One row per voter | a vote that arrives twice replaces itself |
-| Announcer | sends **all** totals to every screen, at most ten times a second |
-| SQLite | keeps polls and votes, also after a crash |
+The same way in words, step by step:
 
-Messages, tables and the life of a poll: [architecture](docs/ARCHITECTURE.md)
+<table>
+<tr><th width="280" align="left">Step</th><th width="560" align="left">What happens</th></tr>
+<tr><td>1. Tap</td><td>The phone sends the vote. It repeats it until the server says “got it”.</td></tr>
+<tr><td>2. Check</td><td>Is the poll still open? Does this answer exist?</td></tr>
+<tr><td>3. Save</td><td>Each voter has one line in the database. A new vote replaces the old one.</td></tr>
+<tr><td>4. Count</td><td>The server counts the lines. The phones never count.</td></tr>
+<tr><td>5. Tell everyone</td><td>All screens get all totals, at most ten times a second. If a phone misses one message, the next one repairs it.</td></tr>
+</table>
+
+More detail: [architecture](docs/ARCHITECTURE.md). Why it is built this way, and what each choice costs:
+[decisions](docs/TECHNICAL_DECISIONS.md)
 
 ## 🚀 Start it
 

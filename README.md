@@ -87,46 +87,10 @@ The same way in words, step by step:
 More detail: [architecture](docs/ARCHITECTURE.md). Why it is built this way, and what each choice costs:
 [decisions](docs/TECHNICAL_DECISIONS.md)
 
-## 🚀 Start it
+## 📊 Results
 
-You need [Node.js](https://nodejs.org) 22.13 or newer.
-
-```bash
-git clone https://github.com/rubak714/live-poll.git
-cd live-poll
-npm install
-npm start
-```
-
-Open <http://localhost:3000>, make a poll, and scan the QR code with a phone in the same Wi-Fi.
-
-| I want to | Command |
-|---|---|
-| see it without a room full of people | `npm run demo` (60 simulated voters) |
-| use another port | `npm start -- 3001` |
-| save the votes while it runs | `npm run backup` |
-| run it in a container | `docker build -t live-poll .` and `docker run -p 3000:3000 -v polls:/data live-poll` |
-
-The phone cannot open the page? [Troubleshooting tree](docs/TROUBLESHOOTING.md). In a container the app only
-knows the network inside, so open it by the address of your computer, not by `localhost`.
-
-<details>
-<summary>⚙️ Settings and putting it online</summary>
-
-| Variable | Default | What it does |
-|---|---|---|
-| `PORT` | `3000` | port to listen on |
-| `DB_PATH` | `data/polls.db` | where polls and votes are stored |
-| `TRUST_PROXY` | `0` | number of proxies in front of the app. Most hosting services need `1`, so that the QR code shows the public address |
-
-Online it needs a host that supports WebSockets and keeps files on disk. Polls are deleted after 30 days.
-
-</details>
-
-## 💥 What if something breaks
-
-`npm run drill` causes trouble on purpose while 200 simulated people vote. Afterwards it compares every
-confirmed vote with the totals on every screen.
+**Does it lose votes when something breaks?** I wanted proof and not a promise. So a program breaks the poll on
+purpose while 200 simulated people vote:
 
 <!-- drill:start -->
 <table>
@@ -140,11 +104,10 @@ confirmed vote with the totals on every screen.
 </table>
 <!-- drill:end -->
 
-"Refused" is correct here: those votes came after the host had closed the poll, and the phones said so.
+No confirmed vote was lost, and none was counted twice. In the last row, the other votes came too late, and those
+phones were told so.
 
-## 📊 Results
-
-`npm run loadtest` lets everybody vote at the same moment.
+**Can it handle a full hall?** Here everybody votes at the same moment:
 
 <!-- loadtest:start -->
 <table>
@@ -155,63 +118,84 @@ confirmed vote with the totals on every screen.
 </table>
 <!-- loadtest:end -->
 
-The scripts write both tables, nobody types them. **The small print:** Claude ran them, with the server and
-all voters on one Linux computer with 4 cores. Real phones in real Wi-Fi will be slower. The exact totals are
-the part that must not change.
+One second is 1,000 ms, so even 2,000 people see the result in much less than a second.
 
-## 🧪 Experiments
-
-| Question | Answer |
-|---|---|
-| Can every page count the votes itself? | [No. Every screen that lost its connection for a moment stayed wrong, and none noticed](docs/EXPERIMENTS.md#who-should-count-the-votes) |
-| How often should the server send new totals? | [Every 100 ms: 9,300 messages instead of 88,800, and a vote still appears after about 50 ms](docs/EXPERIMENTS.md#how-long-should-the-server-wait-between-two-updates) |
+**How often should the server send news?** Very often is fast, but it means a lot of messages. I chose the bold line:
 
 ![Two bar charts: longer pauses need fewer messages, but a vote appears later](docs/diagrams/update-interval.svg)
 
-## ✅ Tests
+**Be careful with these numbers.** The server and all voters were on one computer. Real phones in real Wi-Fi are
+slower. All tables: [test results](docs/TEST_RESULTS.md) and [experiments](docs/EXPERIMENTS.md)
 
-| Level | What it checks | Command |
-|---|---|---|
-| Server | votes, late joiners, two tabs, restart, host rights, bad input, links in the documents | `npm test` |
-| Browser | the real pages in Chrome, hidden code, accessibility in light and dark | `npm run test:browser` |
-| Whole system | six kinds of trouble, exact totals | `npm run drill` |
-| Load | thousands of votes at once | `npm run loadtest` |
+### 🐞 What went wrong on the way
 
-GitHub runs them on every push, the server tests also on Windows. What passed, and what nobody has tried yet:
-[test results](docs/TEST_RESULTS.md)
+Four real mistakes were in the code while every test was green. Each has a short report:
 
-## 👣 Rubaiya's Engineering Footprints
+<table>
+<tr><th width="280" align="left">Mistake</th><th width="560" align="left">What changed</th></tr>
+<tr><td><a href="docs/defects/01-one-lock-stops-the-server.md">One locked file stopped the poll for everyone</a></td><td>The vote waits, and the phone sends it again.</td></tr>
+<tr><td><a href="docs/defects/02-the-folder-with-a-dot.md">Every page was “not found” in some folders</a></td><td>The program now looks only at its own folder.</td></tr>
+<tr><td><a href="docs/defects/03-the-missing-close-button.md">The host could not close the poll</a></td><td>The buttons no longer wait for the share link.</td></tr>
+<tr><td><a href="docs/defects/04-one-hundred-and-one-percent.md">The chart added up to 101 %</a></td><td>The numbers are now rounded together, so they always make 100.</td></tr>
+</table>
 
-The way to this version, with its wrong turns. The [whole page](docs/FOOTPRINTS.md) takes three minutes.
+The whole story: [Rubaiya's Engineering Footprints](docs/FOOTPRINTS.md)
 
-| | |
-|---|---|
-| 🌱 **Curiosity before code** | Two questions that got an experiment instead of an opinion |
-| 🏛️ **The failure museum** | Four real defects, all found while every test was green |
-| 🌩️ **What if everything breaks?** | Why repeating a vote is safe |
-| 💬 **My requests that changed the project** | From four buttons to a crash drill |
+## 🛠️ Tools I used, and why
 
-## 🐞 What went wrong on the way
+Each tool has one clear job:
 
-These are real defects that were found and fixed in this project:
+<table>
+<tr><th width="280" align="left">Tool</th><th width="560" align="left">Why this one</th></tr>
+<tr><td>Node.js and Express</td><td>They run the server and send the pages to the phones.</td></tr>
+<tr><td>Socket.IO</td><td>It keeps a line open between server and phone, so news arrives without reloading. It also reconnects by itself.</td></tr>
+<tr><td>SQLite</td><td>All votes are in one file. Nothing extra to install, and the votes are still there after a crash.</td></tr>
+<tr><td>Chart.js</td><td>It draws the bars and moves them smoothly.</td></tr>
+<tr><td>Playwright and axe</td><td>They open the real pages in Chrome, Firefox and Safari's engine, and check that people with weak eyes can read them.</td></tr>
+<tr><td>Docker</td><td>It packs everything into one box that runs the same on every computer.</td></tr>
+<tr><td>GitHub Actions</td><td>Every change is tested before anybody trusts it, on Linux and on Windows.</td></tr>
+</table>
 
-| Defect | How it was found | What changed |
-|---|---|---|
-| [One locked database stopped the server for everyone](docs/defects/01-one-lock-stops-the-server.md) | locking it on purpose | the vote waits, and the phone repeats it |
-| [Every page was "not found" in a folder with a dot](docs/defects/02-the-folder-with-a-dot.md) | starting a copy in an odd place | only the project folder is checked |
-| [The host could not close the poll](docs/defects/03-the-missing-close-button.md) | reading the code | the buttons no longer wait for the share link |
-| [The chart added up to 101 %](docs/defects/04-one-hundred-and-one-percent.md) | adding up a screenshot | leftover points are shared out fairly |
+## 🚀 Try it yourself
 
-## 🧠 Decisions and their price
+You need [Node.js](https://nodejs.org) 22.13 or newer.
 
-| Decision | Why | The price |
-|---|---|---|
-| The server counts, the pages only draw | one missed message would leave a page wrong for good | every update carries all totals |
-| A vote is a row, not a +1 | a repeated vote replaces itself | the rows are counted for every update |
-| Updates in groups | far fewer messages | a vote appears about 50 ms later |
-| A cookie instead of a login | nobody in a meeting wants to register | one vote for each browser, not for each person |
+```bash
+git clone https://github.com/rubak714/live-poll.git
+cd live-poll
+npm install
+npm start
+```
 
-All nine, with the alternatives: [technical decisions](docs/TECHNICAL_DECISIONS.md)
+Open <http://localhost:3000>, make a poll, and scan the QR code with a phone in the same Wi-Fi. No people around?
+`npm run demo` brings 60 simulated voters.
+
+The phone cannot open the page? Follow the [troubleshooting tree](docs/TROUBLESHOOTING.md).
+
+<details>
+<summary>⚙️ More commands, Docker and putting it online</summary>
+
+```bash
+npm start -- 3001        # use another port
+npm run backup           # save all votes while the poll runs
+npm test                 # test the server
+npm run test:browser     # test the pages in Chrome
+npm run drill            # break it on purpose
+npm run loadtest         # 500, 1,000 and 2,000 voters at once
+```
+
+With Docker. Open it by the address of your computer, not by `localhost`, so that the QR code works:
+
+```bash
+docker build -t live-poll .
+docker run -p 3000:3000 -v polls:/data live-poll
+```
+
+Online it needs a host that supports WebSockets and keeps files on disk. Behind one proxy, as on most hosting
+services, set `TRUST_PROXY=1`, so that the QR code shows the public address. `DB_PATH` changes where the votes are
+saved. Read the [security notes](SECURITY.md) first.
+
+</details>
 
 ## 🔒 Security
 

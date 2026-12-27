@@ -32,6 +32,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run test:browser
+      - run: npx playwright-core install --with-deps firefox webkit
+      - run: npm run test:browser
+        env: {BROWSER: firefox}
+      - run: npm run test:browser
+        env: {BROWSER: webkit}
 
   drill:
     runs-on: ubuntu-latest

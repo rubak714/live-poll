@@ -28,7 +28,7 @@ They have one thing in common: before each discovery, **all tests were green**.
 
 ## 🌩️ What if everything breaks?
 
-The [drill](../README.md#-what-if-something-breaks) crashes the server, cuts every connection and locks the
+The [drill](../README.md#-results) crashes the server, cuts every connection and locks the
 database while 200 people vote. This is why no vote is lost:
 
 ```mermaid
